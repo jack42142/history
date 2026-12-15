@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Lịch Sử 12 - Bài 7, 8, 9</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen transition-colors duration-200">
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Custom Modal (Confirm / Alert replacement) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+      <div class="flex items-center gap-3 mb-3">
+        <div id="modal-icon" class="w-10 h-10 rounded-xl flex items-center justify-center bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Xác nhận</h3>
+      </div>
+      <p id="modal-message" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Hủy</button>
+        <button id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md">
+          12
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Lịch Sử 12 Master</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Ngân hàng 128 câu hỏi Bài 7, 8, 9</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="home-btn" onclick="confirmGoHome()" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          <span>Chọn bài</span>
+        </button>
+
+        <button id="theme-toggle" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg id="sun-icon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: HOME / CONFIGURATION -->
+  <main id="home-view" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 mb-3">
+        Lịch Sử 12 • Chương trình Mới
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+        Luyện Tập & Thi Thử Trắc Nghiệm
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        Toàn bộ 128 câu hỏi chuẩn từ dữ liệu Bài 7, Bài 8, Bài 9 (bao gồm Trắc nghiệm 4 lựa chọn và Đúng/Sai theo cấu trúc mới).
+      </p>
+    </div>
+
+    <!-- Step 1: Select Lesson -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Chọn phần bài tập</h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="lesson-cards">
+        <!-- Bài 7 -->
+        <div onclick="selectLesson('7')" data-lesson="7" class="lesson-card cursor-pointer rounded-2xl p-5 border-2 border-indigo-600 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Bài 7</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">64 câu</span>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Kháng chiến chống Pháp (1945 - 1954)</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">60 câu 1 đáp án • 4 câu Đúng/Sai</p>
+        </div>
+
+        <!-- Bài 8 -->
+        <div onclick="selectLesson('8')" data-lesson="8" class="lesson-card cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Bài 8</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">31 câu</span>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Kháng chiến chống Mỹ (1954 - 1975)</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">31 câu 1 đáp án • 0 câu Đúng/Sai</p>
+        </div>
+
+        <!-- Bài 9 -->
+        <div onclick="selectLesson('9')" data-lesson="9" class="lesson-card cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">Bài 9</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">33 câu</span>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Đấu tranh bảo vệ Tổ quốc từ 4/1975</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">30 câu 1 đáp án • 3 câu Đúng/Sai</p>
+        </div>
+
+        <!-- Cả 3 bài -->
+        <div onclick="selectLesson('all')" data-lesson="all" class="lesson-card cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">Tổng hợp</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">128 câu</span>
+          </div>
+          <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Cả 3 Bài (Bài 7 + 8 + 9)</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">121 câu 1 đáp án • 7 câu Đúng/Sai</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Practice Mode -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Chọn chế độ luyện tập</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Mode 1: Until Correct -->
+        <div onclick="selectMode('until_correct')" data-mode="until_correct" class="mode-card cursor-pointer rounded-2xl p-5 border-2 border-indigo-600 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Chọn tới khi nào đúng mới qua</h4>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Phản hồi ngay lập tức từng câu. Nếu chọn sai sẽ báo đỏ để bạn chọn lại cho đến khi đúng hết mới mở khóa sang câu kế tiếp.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode 2: Submit Test -->
+        <div onclick="selectMode('exam')" data-mode="exam" class="mode-card cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Làm bài & Submit xem đáp án</h4>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Tự do làm toàn bộ đề, chuyển qua lại giữa các câu bằng bảng câu hỏi. Bấm <strong>Nộp bài</strong> để chấm điểm chi tiết và xem lại các câu sai.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Options & Filter -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 mb-8">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Tùy chỉnh đề làm</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Question Type Filter -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Dạng câu hỏi</label>
+          <div class="flex flex-wrap gap-2" id="type-filter-group">
+            <button type="button" onclick="selectTypeFilter('all')" data-type="all" class="type-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition">Tất cả</button>
+            <button type="button" onclick="selectTypeFilter('mcq')" data-type="mcq" class="type-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Chỉ Trắc nghiệm 1 đáp án</button>
+            <button type="button" onclick="selectTypeFilter('tf')" data-type="tf" class="type-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Chỉ Đúng / Sai</button>
+          </div>
+        </div>
+
+        <!-- Shuffle Switches -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Đảo đề</label>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="shuffle-questions" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-700" />
+              <span class="text-sm font-medium text-slate-700 dark:text-slate-200">Đảo thứ tự câu hỏi</span>
+            </label>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="shuffle-options" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-700" />
+              <span class="text-sm font-medium text-slate-700 dark:text-slate-200">Đảo vị trí đáp án A, B, C, D</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Action -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 text-white shadow-lg">
+      <div>
+        <div class="text-xs uppercase tracking-wider text-indigo-100 font-semibold mb-1">Sẵn sàng bắt đầu</div>
+        <div id="summary-selection" class="text-base sm:text-lg font-bold">Bài 7 • 64 câu • Chế độ Chọn tới khi đúng</div>
+      </div>
+      <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-indigo-700 font-extrabold text-sm sm:text-base hover:bg-indigo-50 active:scale-[0.99] transition shadow-md flex items-center justify-center gap-2">
+        <span>Bắt đầu làm bài</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- VIEW 2: QUIZ / PRACTICE INTERFACE -->
+  <section id="quiz-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Top Status Bar -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <div class="flex items-center gap-2.5">
+          <span id="quiz-badge-lesson" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Bài 7</span>
+          <span id="quiz-badge-mode" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Chọn tới khi đúng</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div id="timer-box" class="flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl">
+            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span id="timer-display">00:00</span>
+          </div>
+
+          <button id="submit-top-btn" onclick="confirmSubmitExam()" class="hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            Nộp bài (Submit)
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">0 / 0 câu</span>
+      </div>
+    </div>
+
+    <!-- Result Summary Banner (Shown after submitting exam or finishing practice) -->
+    <div id="result-banner" class="hidden bg-white dark:bg-slate-900 border-2 border-indigo-500/40 rounded-2xl p-6 mb-6 shadow-md">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 mb-2">Kết quả bài làm</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-1">
+            Điểm số: <span id="score-value" class="text-indigo-600 dark:text-indigo-400">0.00</span> / 10
+          </h3>
+          <p id="score-detail" class="text-sm text-slate-600 dark:text-slate-400"></p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button id="retry-wrong-btn" onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
+            Làm lại các câu sai
+          </button>
+          <button onclick="restartCurrentSetup()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            Làm lại từ đầu
+          </button>
+          <button onclick="goHome()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            Chọn bài khác
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Filter Tabs -->
+      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500 mr-1">Lọc xem lại:</span>
+        <button onclick="setReviewFilter('all')" data-rfilter="all" class="rfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Tất cả</button>
+        <button onclick="setReviewFilter('wrong')" data-rfilter="wrong" class="rfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Câu làm sai</button>
+        <button onclick="setReviewFilter('correct')" data-rfilter="correct" class="rfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Câu làm đúng</button>
+      </div>
+    </div>
+
+    <!-- Main Content Grid: Question Area + Navigator -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left / Center Question Card -->
+      <div class="lg:col-span-8">
+        <div id="question-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-8 shadow-sm">
+          <!-- Question Meta -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <span id="q-number" class="text-sm sm:text-base font-extrabold text-indigo-600 dark:text-indigo-400">Câu 1</span>
+              <span id="q-lesson-tag" class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Bài 7</span>
+              <span id="q-type-tag" class="px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300">Trắc nghiệm 1 đáp án</span>
+            </div>
+            <span id="q-id-tag" class="text-xs font-mono text-slate-400">ID: 611666781</span>
+          </div>
+
+          <!-- Question Text / Passage -->
+          <div id="q-prompt" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed mb-6"></div>
+
+          <!-- Dynamic Options Area (MCQ or True/False) -->
+          <div id="q-options-area" class="space-y-3"></div>
+
+          <!-- Instant Feedback Banner (For Mode 1 or Submitted Review) -->
+          <div id="q-feedback" class="hidden mt-5 p-4 rounded-xl text-sm font-medium"></div>
+
+          <!-- Navigation Buttons -->
+          <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              <span>Câu trước</span>
+            </button>
+
+            <div class="text-xs text-slate-400 hidden sm:block">
+              Phím tắt: <kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">A-D</kbd> chọn đáp án • <kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">←/→</kbd> chuyển câu
+            </div>
+
+            <button id="next-btn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition flex items-center gap-1.5">
+              <span>Câu tiếp theo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Question Palette -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm sticky top-20">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-bold text-sm text-slate-900 dark:text-white">Danh sách câu hỏi</h4>
+          <span id="palette-count" class="text-xs font-semibold text-slate-500">0/0</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-600 inline-block"></span> Đang xem</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Đúng / Đã làm</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Sai / Chưa xong</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span> Chưa làm</span>
+        </div>
+
+        <!-- Grid of Question Numbers -->
+        <div id="question-palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-[55vh] overflow-y-auto pr-1"></div>
+
+        <!-- Bottom Submit Button inside Palette for Exam Mode -->
+        <button id="submit-side-btn" onclick="confirmSubmitExam()" class="hidden w-full mt-5 py-3 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition">
+          Nộp bài & Xem đáp án
+        </button>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // FULL QUESTION BANK: 128 QUESTIONS (BÀI 7: 64, BÀI 8: 31, BÀI 9: 33)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // ==================== BÀI 7: 60 MCQ + 4 TRUE/FALSE ====================
+      {
+        id: "611666781", lesson: "7", type: "mcq",
+        question: "Sự kiện nào thể hiện rõ nét nhất dã tâm xâm lược nước ta lần thứ 2 của thực dân Pháp?",
+        options: [
+          "Cuối tháng 11/1946, quân Pháp khiêu khích và tấn công ta ở Hải Phòng và Lạng Sơn.",
+          "Ngày 18/12/1946, gửi tối hậu thư yêu cầu chính phủ ta phải giải tán lực lượng chiến đấu và trao quyền giữ gìn trật tự ở Hà Nội cho chúng.",
+          "Sau ngày 6/3/1946, Pháp mở cuộc tấn công ta ở Nam Bộ và Nam Trung Bộ.",
+          "Tháng 12/1946, Pháp cho quân bắn súng, ném lựu đạn vào nhiều nơi ở Hà Nội."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666759", lesson: "7", type: "mcq",
+        question: "Sự kiện nào mở đầu chiến tranh xâm lược Việt Nam lần thứ hai của thực dân Pháp?",
+        options: [
+          "Đêm 22, rạng 23/9/1945, Pháp đánh úp Ủy ban nhân dân Nam Bộ và cơ quan tự vệ Sài Gòn.",
+          "Tháng 12/1946, Pháp gây ra vụ thảm sát đẫm máu ở thành phố Hà Nội.",
+          "Ngày 2/9/1945, Pháp xả súng vào nhân dân Sài Gòn – Chợ Lớn nhân ngày Độc Lập.",
+          "Ngày 18/12/1946, Pháp gửi tối hậu thư yêu cầu chính phủ ta phải giải tán lực lượng tự vệ chiến đấu và trao quyền kiểm soát thủ đô cho chúng."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666790", lesson: "7", type: "mcq",
+        question: "Ý nào sau đây không đúng về thắng lợi của cuộc Tiến công chiến lược Đông - Xuân 1953-1954 và chiến dịch lịch sử Điện Biên Phủ?",
+        options: [
+          "Kết thúc thắng lợi cuộc kháng chiến chống thực dân Pháp.",
+          "Giáng một đòn quyết định vào ý chí xâm lược của thực dân Pháp.",
+          "Xoay chuyển cục diện chiến tranh ở Đông Dương.",
+          "Tạo điều kiện thuận lợi cho cuộc đấu tranh ngoại giao của ta giành thắng lợi."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666814", lesson: "7", type: "mcq",
+        question: "Pháp chấp nhận đàm phán với ta ở Hội nghị Giơnevơ năm 1954 là do",
+        options: [
+          "sức ép của Liên Xô và các cường quốc.",
+          "xu thế đàm phán của thế giới lúc bấy giờ.",
+          "dư luận nhân dân thế giới phản đối cuộc chiến tranh của Pháp ở Đông Dương.",
+          "Pháp bị thất bại ở Điện Biên Phủ."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666788", lesson: "7", type: "mcq",
+        question: "Hành động nghiêm trọng, trắng trợn nhất thể hiện thực dân Pháp đã bội ước tiến công ta?",
+        options: [
+          "Ở Hà Nội, thực dân Pháp liên tiếp gây ra những xung đột vũ trang.",
+          "Ở Bắc Bộ thực dân Pháp đánh chiếm Hải Phòng, Lạng Sơn.",
+          "Ở Nam Bộ và Trung Bộ, Pháp tập trung quân tiến công các cơ sở cách mạng.",
+          "Gửi tối hậu thư đòi Chính phủ hạ vũ khí đầu hàng."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666784", lesson: "7", type: "mcq",
+        question: "Một trong những hướng tiến công chủ yếu của bộ đội chủ lực Việt Nam trong Đông - Xuân (1953-1954) là",
+        options: [
+          "Quảng Trị.",
+          "Nam Tây Nguyên.",
+          "Đông Nam Bộ.",
+          "Tây Bắc."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666775", lesson: "7", type: "mcq",
+        question: "Để góp phần xây dựng hậu phương về kinh tế trong cuộc kháng chiến toàn quốc chống thực dân Pháp xâm lược (1946 – 1954), Chính phủ nước Việt Nam Dân chủ Cộng hòa đã",
+        options: [
+          "Tổ chức đại hội chiến sĩ thi đua và cán bộ gương mẫu.",
+          "Phát động phong trào Thi đua ái quốc.",
+          "Mở cuộc vận động sản xuất và thực hành tiết kiệm.",
+          "Thành lập Mặt trận Liên hiệp quốc dân Việt Nam."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666762", lesson: "7", type: "mcq",
+        question: "Câu văn thể hiện thiện chí của ta trong \"Lời kêu gọi toàn quốc kháng chiến\" là gì?",
+        options: [
+          "Chúng ta muốn hòa bình, chúng ta đã kháng chiến.",
+          "Chúng ta muốn hòa bình, chúng ta phải nhân nhượng.",
+          "Chúng ta muốn hòa bình, chúng ta kí Hiệp định Sơ bộ.",
+          "Chúng ta muốn hòa bình, chúng ta kí Tạm ước."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666796", lesson: "7", type: "mcq",
+        question: "Đại hội đại biểu lần thứ II của Đảng Cộng sản Đông Dương (2 - 1951) có ý nghĩa lịch sử như thế nào?",
+        options: [
+          "Nêu cao vai trò lãnh đạo cuộc kháng chiến của Đảng và giai cấp công nhân.",
+          "Làm cho nhân dân thế giới hiểu về cách mạng Việt Nam.",
+          "Tăng cường lòng tin của nhân dân đối với Đảng.",
+          "Đánh dấu bước phát triển mới trong quá trình lãnh đạo và trưởng thành của Đảng ta."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666758", lesson: "7", type: "mcq",
+        question: "Nội dung của đường lối kháng chiến chống Pháp của nhân dân ta là",
+        options: [
+          "Toàn dân, toàn diện, trường kì, chủ động.",
+          "Trường kì, toàn dân, tranh thủ sự ủng hộ quốc tế.",
+          "Lâu dài trên tất cả các mặt, toàn dân và trường kì.",
+          "Toàn dân, toàn diện, trường kì, tự lực cánh sinh, tranh thủ sự ủng hộ của quốc tế."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666787", lesson: "7", type: "mcq",
+        question: "Pháp đã chuyển sang chiến lược \"đánh lâu dài\", chứng tỏ",
+        options: [
+          "Pháp đã chuyển sang thế phòng thủ chiến lược trên toàn Đông Dương.",
+          "Pháp đã mất thế chủ động trên chiến trường chính Bắc Bộ.",
+          "Pháp đã mất thế chủ động trên chiến trường chính Đông Dương.",
+          "Pháp đang lâm vào tình trạng lúng túng về chiến lược."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666757", lesson: "7", type: "mcq",
+        question: "Ngày 18-12-1946, quân Pháp đã có hành động gì?",
+        options: [
+          "Gửi tối hậu thư cho chính phủ ta.",
+          "Đề nghị đàm phán với chính phủ ta.",
+          "Gây hấn, khiêu khích với ta ở Bắc Bộ.",
+          "Tiến công Hà Nội, mở đầu cuộc xâm lược miền Bắc."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666813", lesson: "7", type: "mcq",
+        question: "Kế hoạch Nava là sản phẩm của",
+        options: [
+          "Sự nỗ lực cao nhất, cuối cùng của thực dân Pháp ở Đông Dương.",
+          "Sự kết hợp sức mạnh của đế quốc Mĩ và thủ đoạn của thực dân Pháp.",
+          "Sự can thiệp sâu nhất của đế quốc Mĩ vào Đông Dương.",
+          "Thủ đoạn mới của đế quốc Mĩ."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666783", lesson: "7", type: "mcq",
+        question: "Sự kiện trực tiếp dẫn đến sự bùng nổ cuộc kháng chiến toàn quốc chống thực dân Pháp là",
+        options: [
+          "Pháp đưa quân vào kiểm soát thủ đô Hà Nội.",
+          "Pháp gửi tối hậu thư đòi giải tán lực lượng tự vệ chiến đấu ở Hà Nội.",
+          "Pháp khiêu khích, tấn công ta ở Hải Phòng, Lạng Sơn.",
+          "Pháp tiến công lực lượng ta ở Nam Bộ và Nam Trung Bộ."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666797", lesson: "7", type: "mcq",
+        question: "Trong các sự kiện sau đây, sự kiện nào có tính chất quyết định, có tác dụng đưa cuộc kháng chiến chống thực dân Pháp tiến lên?",
+        options: [
+          "Đại hội đại biểu lần thứ II của Đảng (2 - 1951).",
+          "Đại hội chiến sĩ thi đua và cán bộ gương mẫu toàn quốc (5 - 1952).",
+          "Đại hội thống nhất Mặt trận Việt Minh và Hội Liên Việt (3 - 1951).",
+          "Hội nghị thành lập Liên minh nhân dân Việt - Miên - Lào (3 - 1951)."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666771", lesson: "7", type: "mcq",
+        question: "Thắng lợi quân sự nào trong cuộc kháng chiến chống Pháp (1946-1954), là cuộc phản công đầu tiên của quân dân ta giành thắng lợi?",
+        options: [
+          "Chiến dịch Điện Biên Phủ.",
+          "Chiến dịch Biên giới thu đông năm 1950.",
+          "Chiến dịch Việt Bắc thu đông năm 1947.",
+          "Chiến cuộc Đông - Xuân 1953 – 1954."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666772", lesson: "7", type: "mcq",
+        question: "Thắng lợi quân sự nào trong cuộc kháng chiến chống Pháp (1946-1954), là cuộc tấn công đầu tiên của quân dân ta giành thắng lợi?",
+        options: [
+          "Chiến cuộc Đông - Xuân 1953 - 1954.",
+          "Chiến dịch Biên giới thu đông năm 1950.",
+          "Chiến dịch Điện Biên Phủ.",
+          "Chiến dịch Việt Bắc thu đông năm 1947."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666773", lesson: "7", type: "mcq",
+        question: "Nội dung quan trọng nhất của Đại hội lần thứ II của Đảng (02/1951) là:",
+        options: [
+          "Thành lập Mặt trận Việt Nam Độc lập Đồng minh.",
+          "Đưa Đảng ra hoạt động công khai, lấy tên Đảng Lao động Việt Nam.",
+          "Tách Đảng Cộng sản Đông Dương để thành lập đảng riêng ở Việt Nam, Lào, Campuchia.",
+          "Thông qua Báo cáo chính trị và Báo cáo Bàn về cách mạng Việt Nam."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666806", lesson: "7", type: "mcq",
+        question: "Chiến thắng Điện Biên Phủ năm 1954 của Việt Nam ảnh hưởng mạnh mẽ nhất đến phong trào đấu tranh giải phóng dân tộc của nước nào ở Châu Phi?",
+        options: [
+          "Tuynidi.",
+          "Angiêri.",
+          "Ănggôla.",
+          "Ai Cập."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666812", lesson: "7", type: "mcq",
+        question: "Chiến dịch Biên Giới thu - đông năm 1950 có điểm gì khác so với chiến dịch Việt Bắc thu - đông năm 1947?",
+        options: [
+          "Là chiến dịch có quy mô lớn đầu tiên do quân đội ta chủ động mở.",
+          "Là chiến dịch có quy mô lớn đầu tiên của quân đội ta.",
+          "Là chiến dịch phòng thủ có quy mô của quân đội ta.",
+          "Là chiến dịch có sự phối hợp giữa chiến trường chính và các chiến trường cả nước."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666795", lesson: "7", type: "mcq",
+        question: "Đại hội đại biểu lần thứ II của Đảng (02/1951) quyết định đưa Đảng ra hoạt động công khai với tên mới là Đảng Lao động Việt Nam nhằm",
+        options: [
+          "Tranh thủ sự ủng hộ của các nước xã hội chủ nghĩa đối với cuộc kháng chiến chống Pháp.",
+          "Khẳng định vai trò lãnh đạo duy nhất của Đảng đối với cách mạng Việt Nam.",
+          "Đưa cách mạng về khuôn khổ của từng nước Đông Dương.",
+          "Tiếp tục sứ mệnh lịch sử lãnh đạo cuộc kháng chiến của nhân dân Việt Nam."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666761", lesson: "7", type: "mcq",
+        question: "“Không! Chúng ta thà hi sinh tất cả chứ không chịu mất nước, chứ không chịu làm nô lệ”. Câu văn này trích trong văn bản nào?",
+        options: [
+          "Chỉ thị “Toàn dân kháng chiến” của Ban Thường vụ Trung ương Đảng.",
+          "“Tuyên ngôn Độc lập”.",
+          "Lời kêu gọi toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh.",
+          "Tác phẩm “Kháng chiến nhất định thắng lợi” của Trường Chinh."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666789", lesson: "7", type: "mcq",
+        question: "Kế hoạch Nava là sản phẩm của",
+        options: [
+          "Sự kết hợp sức mạnh của đế quốc Mĩ và thủ đoạn của thực dân Pháp.",
+          "Sự can thiệp sâu nhất của đế quốc Mĩ vào Đông Dương.",
+          "Sự nỗ lực cao nhất, cuối cùng của thực dân Pháp ở Đông Dương.",
+          "Thủ đoạn mới của đế quốc Mĩ."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666770", lesson: "7", type: "mcq",
+        question: "Thắng lợi quân sự nào của quân dân ta đã mở ra bước phát triển mới của cuộc kháng chiến chống Pháp (1946-1954), quân dân ta giành thế chủ động trên chiến trường chính Bắc Bộ?",
+        options: [
+          "Chiến dịch Việt Bắc thu đông năm 1947.",
+          "Chiến cuộc Đông - Xuân 1953 – 1954, đỉnh cao là chiến dịch Điện Biên Phủ.",
+          "Chiến dịch Biên giới thu đông năm 1950.",
+          "Cuộc chiến đấu ở đô thị Bắc vĩ tuyến 16."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666756", lesson: "7", type: "mcq",
+        question: "Nội dung nào không phải là bối cảnh lịch sử Cuộc kháng chiến chống Pháp của nhân dân Việt Nam (1945-1954)?",
+        options: [
+          "Phong trào cách mạng thế giới phát triển mạnh.",
+          "Chủ nghĩa phát xít thống trị các nước châu Á – Thái Bình Dương.",
+          "Chủ nghĩa xã hội trở thành hệ thống.",
+          "Việt Nam bước vào kỉ nguyên độc lập tự do."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666815", lesson: "7", type: "mcq",
+        question: "“Chiến dịch này là một chiến dịch lịch sử của quân đội ta, ta đánh thắng chiến dịch này có ý nghĩa quân sự và ý nghĩa chính trị quan trọng” là nhận định của Trung ương Đảng và Chủ tịch Hồ Chí Minh về chiến dịch nào trong cuộc kháng chiến chống thực dân Pháp của Việt Nam?",
+        options: [
+          "Việt Bắc thu-đông năm 1947.",
+          "Điện Biên Phủ năm 1954.",
+          "Trung Lào năm 1953.",
+          "Biên giới thu-đông năm 1950."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666768", lesson: "7", type: "mcq",
+        question: "Thắng lợi quân sự nào của quân dân ta buộc Pháp phải chuyển từ đánh nhanh thắng nhanh sang đánh lâu dài?",
+        options: [
+          "Cuộc chiến đấu ở đô thị Bắc vĩ tuyến 16.",
+          "Chiến dịch Biên giới thu đông năm 1950.",
+          "Chiến dịch Việt Bắc thu đông năm 1947.",
+          "Chiến cuộc Đông - Xuân 1953 - 1954."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666809", lesson: "7", type: "mcq",
+        question: "Đại hội đại biểu lần thứ II của Đảng (2 - 1951) quyết định đưa Đảng ra hoạt động công khai với tên mới là Đảng Lao động Việt Nam nhằm",
+        options: [
+          "Đưa cách mạng về khuôn khổ của từng nước Đông Dương.",
+          "Khẳng định vai trò lãnh đạo duy nhất của Đảng đối với cách mạng Việt Nam.",
+          "Tiếp tục sứ mệnh lịch sử lãnh đạo cuộc kháng chiến của nhân dân Việt Nam.",
+          "Tranh thủ sự ủng hộ của các nước xã hội chủ nghĩa đối với cuộc kháng chiến chống Pháp."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666801", lesson: "7", type: "mcq",
+        question: "Thắng lợi quân sự nào của quân dân ta đã đập tan cố gắng lớn nhất và cũng là cố gắng cuối cùng của thực dân Pháp có sự giúp sức của đế quốc Mĩ?",
+        options: [
+          "Thắng lợi trong chiến dịch Điện Biên Phủ 1954.",
+          "Thắng lợi trong việc kí Hiệp định Giơnevơ 1954 về Đông Dương.",
+          "Thắng lợi trong các chiến dịch trong Đông - Xuân 1953-1954.",
+          "Thắng lợi trong chiến dịch Biên Giới thu - đông năm 1950."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666786", lesson: "7", type: "mcq",
+        question: "Thắng lợi nào của nhân dân Việt Nam trong thế kỉ XX đã góp phần vào việc xóa bỏ chủ nghĩa thực dân cũ trên thế giới?",
+        options: [
+          "Cách mạng tháng 8/1945.",
+          "Cuộc kháng chiến chống Pháp (1945 – 1954).",
+          "Chiến dịch Điện Biên Phủ.",
+          "Kháng chiến chống Mĩ (1954 - 1975)."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666793", lesson: "7", type: "mcq",
+        question: "Cuộc chiến đấu của quân dân các đô thị Bắc vĩ tuyến 16 ở Việt Nam đã phá tan âm mưu nào của thực dân Pháp?",
+        options: [
+          "Đánh úp cơ quan đầu não kháng chiến của ta.",
+          "Mở rộng chiến tranh xâm lược Việt Nam.",
+          "Dùng người Việt trị người Việt.",
+          "Đánh nhanh thắng nhanh."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666767", lesson: "7", type: "mcq",
+        question: "Thực dân Pháp đề ra kế hoạch Nava với mục đích như thế nào?",
+        options: [
+          "Kéo dài cuộc chiến tranh xâm lược Đông Dương.",
+          "Nhanh chóng kết thúc chiến tranh xâm lược Đông Dương.",
+          "Đánh nhanh thắng nhanh.",
+          "“Kết thúc chiến tranh trong danh dự\"."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666777", lesson: "7", type: "mcq",
+        question: "Chủ trương phát động cuộc kháng chiến toàn quốc chống thực dân Pháp của Đảng, Chính phủ và Chủ tịch Hồ Chí Minh là",
+        options: [
+          "một quyết định lịch sử, khẳng định Việt Nam tiến hành chiến tranh chỉ là bắt buộc.",
+          "lựa chọn đúng đắn nhưng chưa đáp ứng được phương châm ngoại giao của Việt Nam.",
+          "quyết định đúng đắn của Đảng Cộng sản Việt Nam, tập trung vào kẻ thù nguy hiểm nhất.",
+          "quyết định đúng đắn, khẳng định quyết tâm chống Pháp của ba nước Đông Dương."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666798", lesson: "7", type: "mcq",
+        question: "Cuộc kháng chiến chống thực dân Pháp (1945 - 1954) giành thắng lợi do nhiều nguyên nhân, trong đó nguyên nhân quyết định là",
+        options: [
+          "có sự lãnh đạo tài tình sáng suốt của Đảng, đứng đầu là Chủ tịch Hồ Chí Minh.",
+          "toàn dân, toàn quân đoàn kết, dũng cảm trong chiến đấu, cần cù trong lao động sản xuất.",
+          "xây dựng được hệ thống chính quyền dân chủ nhân dân, mặt trận dân tộc thống nhất.",
+          "tình đoàn kết chiến đấu giữa nhân dân ba nước Đông Dương."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666774", lesson: "7", type: "mcq",
+        question: "Tháng 3/1951, hợp nhất Mặt trận Việt Minh và Hội Liên Việt thành:",
+        options: [
+          "Mặt trận Liên hiệp quốc dân Việt Nam.",
+          "Mặt trận Việt Minh.",
+          "Mặt trận Tổ quốc Việt Nam.",
+          "Hội Liên Việt."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666776", lesson: "7", type: "mcq",
+        question: "Sự kiện chính trị có ý nghĩa quyết định đưa cuộc kháng chiến toàn quốc chống thực dân Pháp xâm lược (1946 – 1954) của nhân dân Việt Nam phát triển là",
+        options: [
+          "Đại hội chiến sĩ thi đua và cán bộ gương mẫu toàn quốc.",
+          "Đại hội thống nhất Mặt trận Việt Minh và Hội Liên Việt.",
+          "Đại hội đại biểu lần thứ hai của Đảng Cộng sản Đông Dương.",
+          "Hội nghị thành lập Liên minh nhân dân Việt – Miên - Lào."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666780", lesson: "7", type: "mcq",
+        question: "Đảng ta, đứng đầu là Chủ tịch Hồ Chí Minh, đã phát động cuộc kháng chiến toàn quốc chống thực dân Pháp xuất phát từ lí do chủ yếu nào?",
+        options: [
+          "Chúng ta muốn hòa bình, xây dựng đất nước.",
+          "Thực dân Pháp khiêu khích ta ở Hà Nội.",
+          "Pháp không tuân thủ Hiệp định Sơ bộ (06/3/1946) và Tạm ước 14/9/1946 đã ký kết.",
+          "Nền độc lập, chủ quyền của nước ta bị đe dọa nghiêm trọng."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666760", lesson: "7", type: "mcq",
+        question: "Ngày 18/12/1946, thực dân Pháp gửi tối hậu thư cho Chính phủ ta nhằm mục đích gì?",
+        options: [
+          "Yêu cầu Chính phủ ta hòa hoãn, nhân nhượng với quân Trung Hoa Dân quốc.",
+          "Yêu cầu Chính phủ ta hòa hoãn, nhân nhượng ở Pháp.",
+          "Đòi ta giải tán lực lượng tự vệ chiến đấu, để chúng giữ gìn trật tự ở Hà Nội.",
+          "Muốn Chính phủ ta đồng ý để 15.000 quân Pháp thay thế quân Trung Hoa Dân quốc."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666766", lesson: "7", type: "mcq",
+        question: "Đại hội lần thứ II của Đảng xác định nhiệm vụ cơ bản của cách mạng Việt Nam là",
+        options: [
+          "giành độc lập dân tộc và giành ruộng đất dân cày.",
+          "đánh đuổi thực dân Pháp xâm lược, giành độc lập dân tộc.",
+          "đánh đuổi đế quốc xâm lược, giành độc lập, xóa bỏ tàn tích phong kiến và nửa phong kiến.",
+          "đánh đuổi đế quốc, đánh đổ phong kiến."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666802", lesson: "7", type: "mcq",
+        question: "Trong cuộc kháng chiến chống Pháp (1945 - 1954), nhân tố nào đã góp phần tăng cường khối đại đoàn kết ba nước Đông Dương trong cuộc đấu tranh chống kẻ thù chung?",
+        options: [
+          "Mặt trận Dân chủ Đông Dương.",
+          "Mặt trận Thống nhất nhân dân phản đế Đông Dương.",
+          "Liên minh nhân dân Việt - Miên - Lào.",
+          "Hội Phản đế đồng minh Đông Dương."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666763", lesson: "7", type: "mcq",
+        question: "Bước vào Đông-Xuân 1953-1954, âm mưu của Pháp-Mỹ là",
+        options: [
+          "giành lại quyền chủ động trên chiến trường Bắc Bộ.",
+          "giành thắng lợi quân sự quyết định nhằm “kết thúc chiến tranh trong danh dự\".",
+          "giành thắng lợi quân sự để tiếp tục cuộc chiến tranh xâm lược Việt Nam.",
+          "giành thắng lợi để tranh thủ ủng hộ của thế giới trong chiến tranh Việt Nam."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666764", lesson: "7", type: "mcq",
+        question: "Chiến thắng Việt Bắc năm 1947 của quân dân Việt Nam đã buộc thực dân Pháp phải chuyển từ chiến lược đánh nhanh thắng nhanh sang",
+        options: [
+          "đánh phân tán.",
+          "đánh tiêu hao.",
+          "phòng ngự.",
+          "đánh lâu dài."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666791", lesson: "7", type: "mcq",
+        question: "Nhận định nào sau đây không đúng về chiến thắng Điện Biên Phủ?",
+        options: [
+          "Là một mốc son chói lọi trong lịch sử cách mạng dân tộc.",
+          "Là thắng lợi buộc Pháp phải kí kết Hiệp định Giơnevơ.",
+          "Là thắng lợi quân sự lớn nhất trong cuộc kháng chiến chống Pháp.",
+          "Là thắng lợi làm thất bại kế hoạch “đánh nhanh thắng nhanh\" của Pháp."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666800", lesson: "7", type: "mcq",
+        question: "Những thắng lợi nào của quân dân Việt Nam đã kết thúc cuộc kháng chiến chống thực dân Pháp xâm lược (1945 - 1954)?",
+        options: [
+          "Chiến dịch Biên giới thu - đông năm 1950 và chiến dịch Điện Biên Phủ năm 1954.",
+          "Chiến dịch Việt Bắc thu - đông năm 1947 và chiến dịch Biên giới thu - đông năm 1950.",
+          "Chiến dịch Điện Biên Phủ (1954) và Hiệp định Giơnevơ năm 1954 về Đông Dương được kí.",
+          "Cuộc tiến công chiến lược Đông - Xuân 1953-1954 và chiến dịch Điện Biên Phủ năm 1954."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666804", lesson: "7", type: "mcq",
+        question: "Đường lối kháng chiến chống Pháp của Đảng trong những năm 1946-1954 mang tính chất gì?",
+        options: [
+          "Chính nghĩa và nhân dân.",
+          "Dân tộc và dân chủ.",
+          "Khoa học và đại chúng.",
+          "Dân chủ nhân dân."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666807", lesson: "7", type: "mcq",
+        question: "Chiến thắng nào của quân dân Việt Nam trong cuộc kháng chiến chống thực dân Pháp (1945-1954) được Chủ tịch Hồ Chí Minh đánh giá là “cái mốc chói lọi bằng vàng\"?",
+        options: [
+          "Việt Bắc thu – đông 1947.",
+          "Điện Biên Phủ (1954).",
+          "Cuộc tiến công chiến lược Đông - Xuân (1953-1954).",
+          "Biên giới thu đông 1950."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666799", lesson: "7", type: "mcq",
+        question: "Cuộc chiến nào của quân dân ta ngăn chặn không cho Pháp thực hiện kế hoạch đánh nhanh thắng nhanh?",
+        options: [
+          "Chiến cuộc Đông - Xuân 1953 – 1954, đỉnh cao là chiến dịch Điện Biên Phủ.",
+          "Chiến dịch Việt Bắc thu đông năm 1947.",
+          "Chiến dịch Biên giới thu đông năm 1950.",
+          "Cuộc chiến đấu ở đô thị Bắc vĩ tuyến 16."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666782", lesson: "7", type: "mcq",
+        question: "Ngày 18/12/1946, thực dân Pháp gửi tối hậu thư cho Chính phủ ta nhằm mục đích gì? (Đề 2)",
+        options: [
+          "Muốn Chính phủ ta đồng ý để 15.000 quân Pháp ra Bắc thay quân Trung Hoa Dân quốc.",
+          "Yêu cầu Chính phủ ta hòa hoãn, nhân nhượng với quân Trung Hoa Dân quốc.",
+          "Đòi ta giải tán lực lượng tự vệ chiến đấu, để chúng giữ gìn trật tự ở Hà Nội.",
+          "Yêu cầu Chính phủ ta hòa hoãn, nhân nhượng với Pháp."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666769", lesson: "7", type: "mcq",
+        question: "Thắng lợi quân sự nào của quân dân ta đã đưa cuộc kháng chiến chống Pháp (1946-1954) sang giai đoạn mới?",
+        options: [
+          "Chiến dịch Việt Bắc thu đông năm 1947.",
+          "Chiến dịch Biên giới thu đông năm 1950.",
+          "Cuộc chiến đấu ở đô thị Bắc vĩ tuyến 16.",
+          "Chiến cuộc Đông - Xuân 1953-1954."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666811", lesson: "7", type: "mcq",
+        question: "Nội dung nào dưới đây thể hiện quan hệ giữa Việt Nam với Pháp từ ngày 2/9/1945 đến trước ngày 6/3/1946?",
+        options: [
+          "Hòa hoãn, tránh xung đột.",
+          "Đối đầu trực tiếp về quân sự ở Nam Bộ.",
+          "Đối thoại để chấm dứt xung đột ở Nam Bộ.",
+          "Vừa đánh, vừa đàm phán."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666803", lesson: "7", type: "mcq",
+        question: "Nguyên nhân bùng nổ cuộc kháng chiến toàn quốc chống thực dân Pháp (1946 - 1954) của nhân dân ta là",
+        options: [
+          "Thực dân Pháp bội ước và tiến công ta ở Hà Nội cùng nhiều tỉnh Bắc Bộ.",
+          "Thực dân Pháp đánh chiếm những nơi quan trọng ở Sài Gòn – Chợ Lớn.",
+          "Thực dân Pháp mở rộng đánh chiếm Nam Bộ và Nam Trung Bộ.",
+          "Thực dân Pháp đánh úp trụ sở UBND Nam Bộ."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666765", lesson: "7", type: "mcq",
+        question: "Nội dung đường lối kháng chiến chống thực dân Pháp (1946-1954) của Đảng Cộng sản Đông Dương là",
+        options: [
+          "toàn diện, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế.",
+          "trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế.",
+          "tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế.",
+          "toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666810", lesson: "7", type: "mcq",
+        question: "Đại hội đại biểu lần thứ hai của Đảng Cộng sản Đông Dương (2/1951) đã quyết định thành lập mỗi nước Đông Dương một đảng Mác – Lênin riêng vì",
+        options: [
+          "đặc điểm lịch sử riêng của từng quốc gia.",
+          "nguyện vọng của nhân dân ba nước Đông Dương.",
+          "sự chỉ đạo của Quốc tế Cộng sản.",
+          "cuộc kháng chiến của 3 nước Đông Dương đã giành thắng lợi."
+        ],
+        answer: 0
+      },
+      {
+        id: "611666792", lesson: "7", type: "mcq",
+        question: "Nhiệm vụ chiến lược của cuộc kháng chiến chống thực dân Pháp (1945-1954) là",
+        options: [
+          "giành độc lập dân tộc.",
+          "cách mạng dân tộc dân chủ nhân dân.",
+          "bảo vệ nền độc lập dân tộc.",
+          "kháng chiến, kiến quốc."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666808", lesson: "7", type: "mcq",
+        question: "Điều kiện tiên quyết để Việt Nam thực hiện nhiệm vụ kháng chiến, kiến quốc thời kì 1946-1954 là có",
+        options: [
+          "lực lượng vũ trang ba thứ quân trưởng thành.",
+          "hậu phương vững mạnh về mọi mặt.",
+          "sự lãnh đạo của Đảng và Chủ tịch Hồ Chí Minh.",
+          "Chính quyền Dân chủ Nhân dân."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666779", lesson: "7", type: "mcq",
+        question: "Chiến dịch Biên Giới thu - đông năm 1950 có điểm gì khác so với chiến dịch Việt Bắc thu - đông năm 1947? (Đề 2)",
+        options: [
+          "Là chiến dịch có quy mô lớn đầu tiên của quân đội ta.",
+          "Là chiến dịch có quy mô lớn đầu tiên do quân đội ta chủ động mở.",
+          "Là chiến dịch có sự phối hợp giữa chiến trường chính và các chiến trường cả nước.",
+          "Là chiến dịch phòng thủ có quy mô của quân đội ta."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666794", lesson: "7", type: "mcq",
+        question: "Cuộc chiến nào của quân dân ta làm cho Kế hoạch đánh nhanh thắng nhanh của Pháp bị phá sản?",
+        options: [
+          "Cuộc chiến đấu ở đô thị Bắc vĩ tuyến 16.",
+          "Chiến dịch Việt Bắc thu đông năm 1947.",
+          "Chiến dịch Biên giới thu đông năm 1950.",
+          "Chiến cuộc Đông - Xuân 1953 - 1954, đỉnh cao là chiến dịch Điện Biên Phủ."
+        ],
+        answer: 1
+      },
+      {
+        id: "611666785", lesson: "7", type: "mcq",
+        question: "Quyết định quan trọng đối với cách mạng ba nước Đông Dương tại Đại hội đại biểu lần thứ II của Đảng Cộng sản Đông Dương (2 - 1951) là gì?",
+        options: [
+          "Cả ba nước cần phải tranh thủ tối đa sự giúp đỡ của nước ngoài.",
+          "Chuẩn bị kế hoạch cho các hoạt động quân sự phối hợp lực lượng quân đội ba nước.",
+          "Tăng cường hơn nữa tình đoàn kết chiến đấu của ba nước Đông Dương.",
+          "Thành lập ở mỗi nước Đông Dương một Đảng Mác - Lênin riêng."
+        ],
+        answer: 3
+      },
+      {
+        id: "611666778", lesson: "7", type: "mcq",
+        question: "Những hành động của Pháp phá hoại Hiệp định Sơ bộ và Tạm ước Việt – Pháp năm 1946 nói lên điều gì?",
+        options: [
+          "Âm mưu xâm lược của Pháp.",
+          "Sức mạnh quân sự của Pháp.",
+          "Dã tâm xâm lược Việt Nam của Pháp.",
+          "Điều kiện kinh tế của Pháp."
+        ],
+        answer: 2
+      },
+      {
+        id: "611666805", lesson: "7", type: "mcq",
+        question: "Chiến thắng Điện Biên Phủ năm 1954 là thắng lợi quân sự lớn nhất trong cuộc kháng chiến chống Pháp vì",
+        options: [
+          "Làm thất bại âm mưu của Mĩ muốn quốc tế hoá chiến tranh Đông Dương.",
+          "Góp phần làm sụp đổ chủ nghĩa thực dân kiểu cũ trên thế giới.",
+          "Buộc Pháp phải kí Hiệp định Giơnevơ về Đông Dương.",
+          "Đã làm phá sản hoàn toàn kế hoạch Nava."
+        ],
+        answer: 2
+      },
+      // Bài 7 - Đúng / Sai (4 câu)
+      {
+        id: "611666816", lesson: "7", type: "tf",
+        passage: "“Ngày 2/9/1945, trong khi nhân dân Sài Gòn – Chợ Lớn tổ chức mít tinh chào mừng “Ngày độc lập\", quân Pháp đã bất ngờ xả súng vào đồng bào ta. Đêm 22 rạng sáng 23/9/1945, thực dân Pháp đánh úp trụ sở Ủy ban Hành chính Nam Bộ và cơ quan tự vệ thành phố Sài Gòn, mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai.” (Sách giáo khoa Lịch sử 12, Sách Chân trời sáng tạo, NXB Giáo dục Việt Nam, trang 38)",
+        statements: [
+          { label: "a", text: "Ngay trong ngày độc lập, thực dân Pháp đã xả súng vào nhân dân ta ở Hà Nội.", answer: false },
+          { label: "b", text: "Hà Nội là nơi đầu tiên thực dân Pháp thực hiện dã tâm xâm lược nước ta lần thứ hai.", answer: false },
+          { label: "c", text: "Sự kiện đêm 22, rạng sáng 23/9/1945 thực dân Pháp đánh úp trụ sở Ủy ban Hành chính Nam Bộ và cơ quan tự vệ thành phố Sài Gòn, mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai.", answer: true },
+          { label: "d", text: "Ngay sau chiến tranh thế giới thứ hai kết thúc, thực dân Pháp đã có âm mưu xâm lược nước ta lần thứ hai.", answer: true }
+        ]
+      },
+      {
+        id: "611666817", lesson: "7", type: "tf",
+        passage: "“Tôi đã hiểu vì sao mọi người đều lựa chọn phương án đánh nhanh,... Lý do chính là e thời gian chuẩn bị kéo dài, địch sẽ tăng thêm quân, tập đoàn cứ điểm ngày càng mạnh, sẽ làm ta mất cơ hội tiêu diệt địch! Nhiều người cho rằng sự xuất hiện lần đầu của lựu pháo và cao xạ sẽ làm quân địch choáng váng. Nhưng chúng ta chỉ có vài ngàn viên đạn! Đặc biệt, mọi người đều tin vào khí thế của bộ đội khi xuất quân, tin vào sức mạnh tinh thần. Nhưng sức mạnh tinh thần cũng có những giới hạn\". (Võ Nguyên Giáp, Điện Biên Phủ – Điểm hẹn lịch sử, NXB Quân đội nhân dân, Hà Nội, 2001, tr. 102)",
+        statements: [
+          { label: "a", text: "Phương án “đánh nhanh, thắng nhanh\" đã bị một số người phản đối.", answer: false },
+          { label: "b", text: "Phương án “đánh nhanh, thắng nhanh\" được nhiều người ủng hộ và tin tưởng sẽ thắng lợi.", answer: true },
+          { label: "c", text: "Đa số mọi người cho rằng lựu pháo và cao xạ sẽ khiến cho quân Pháp bị bất ngờ.", answer: true },
+          { label: "d", text: "Một số người muốn chuyển sang phương án “đánh chắc, tiến chắc\".", answer: false }
+        ]
+      },
+      {
+        id: "611666819", lesson: "7", type: "tf",
+        passage: "\"Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng lợi vẻ vang của các lực lượng hoà bình, dân chủ và xã hội chủ nghĩa trên thế giới\". (Hồ Chí Minh, Ba mươi năm hoạt động của Đảng, trích trong: Hồ Chí Minh, Toàn tập, Tập 12, NXB Chính trị Quốc gia, Hà Nội, 2011, tr.410)",
+        statements: [
+          { label: "a", text: "Thắng lợi của nhân dân Việt Nam trong cuộc kháng chiến chống thực dân Pháp chính thức đánh đổ chủ nghĩa thực dân trên thế giới.", answer: false },
+          { label: "b", text: "Lần đầu tiên trong lịch sử, một nước thuộc địa đã tiêu diệt toàn bộ quân đội thực dân.", answer: false },
+          { label: "c", text: "Thắng lợi của cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam có ý nghĩa to lớn.", answer: true },
+          { label: "d", text: "Thắng lợi của cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam cho thấy sức mạnh của một nước thuộc địa.", answer: true }
+        ]
+      },
+      {
+        id: "611666818", lesson: "7", type: "tf",
+        passage: "“Để bảo đảm nguyên tắc cao nhất là \"đánh chắc thắng\", cần chuyển phương châm tiêu diệt địch từ \"đánh nhanh thắng nhanh\" sang \"đánh chắc tiến chắc\". Nay quyết định hoãn cuộc tiến công. Ra lệnh cho bộ đội trên toàn tuyến lui về địa điểm tập kết, và kéo pháo ra. Công tác chính trị bảo đảm triệt để chấp hành mệnh lệnh lui quân như mệnh lệnh chiến đấu. Hậu cần chuyển sang chuẩn bị theo phương châm mới\". (Võ Nguyên Giáp, Điện Biên Phủ – Điểm hẹn lịch sử, NXB Quân đội nhân dân, Hà Nội, 2001, tr. 107-108)",
+        statements: [
+          { label: "a", text: "Cần lui toàn bộ quân đội về hậu phương, thay đổi lực lượng để phục vụ phương châm mới của chiến dịch.", answer: false },
+          { label: "b", text: "Sĩ quan chính trị cần bảo đảm triệt để chấp hành mệnh lệnh rút lui như mệnh lệnh quân sự.", answer: true },
+          { label: "c", text: "Theo phương châm mới, cần kéo pháo ra khỏi trận địa để bố trí lại lực lượng, bảo đảm thành công của chiến dịch.", answer: true },
+          { label: "d", text: "Cần chuyển từ “đánh nhanh, thắng nhanh” sang “đánh chắc, tiến chắc\" để bảo đảm đánh chắc thắng.", answer: true }
+        ]
+      },
+
+      // ==================== BÀI 8: 31 MCQ ====================
+      {
+        id: "630615135", lesson: "8", type: "mcq",
+        question: "Tác động to lớn nhất của cuộc Tổng tiến công và nổi dậy mùa xuân 1975 đến cục diện chiến tranh trên chiến trường miền Nam là gì?",
+        options: [
+          "Làm lung lay ý chí xâm lược của Mỹ, buộc Mỹ tuyên bố \"phi Mĩ hóa\".",
+          "Buộc Mỹ phải rút ra khỏi miền Nam Việt Nam.",
+          "Buộc Mỹ phải ký Hiệp định Pari năm 1973.",
+          "Tạo điều kiện thuận lợi cho ta giải phóng hoàn toàn miền Nam, thống nhất đất nước."
+        ],
+        answer: 3
+      },
+      {
+        id: "630615129", lesson: "8", type: "mcq",
+        question: "Ý nghĩa lịch sử to lớn nhất của cuộc kháng chiến chống Mỹ cứu nước là gì?",
+        options: [
+          "Cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên thế giới.",
+          "Nâng cao vị thế và uy tín quốc tế của Việt Nam.",
+          "Góp phần vào cuộc đấu tranh chống chủ nghĩa đế quốc, thực dân trên toàn thế giới.",
+          "Hoàn thành cách mạng dân tộc dân chủ nhân dân ở miền Nam, thống nhất Tổ quốc."
+        ],
+        answer: 3
+      },
+      {
+        id: "630615121", lesson: "8", type: "mcq",
+        question: "Tên gọi nào khác của Chiến dịch Hồ Chí Minh?",
+        options: [
+          "Cả ba tên gọi trên.",
+          "Chiến dịch quyết định.",
+          "Chiến dịch tổng kết.",
+          "Chiến dịch giải phóng Sài Gòn - Gia Định."
+        ],
+        answer: 3
+      },
+      {
+        id: "630615130", lesson: "8", type: "mcq",
+        question: "Ai là Tổng Tư lệnh Quân đội Nhân dân Việt Nam trong suốt cuộc Kháng chiến chống Mỹ cứu nước?",
+        options: [
+          "Đại tướng Lê Đức Thọ.",
+          "Chủ tịch Hồ Chí Minh.",
+          "Đại tướng Nguyễn Chí Thanh.",
+          "Đại tướng Võ Nguyên Giáp."
+        ],
+        answer: 3
+      },
+      {
+        id: "630615119", lesson: "8", type: "mcq",
+        question: "Nội dung chủ yếu của Hiệp định Pari năm 1973 là gì?",
+        options: [
+          "Mỹ cam kết tôn trọng độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Việt Nam.",
+          "Hai bên lập ra Ban Giám sát và Kiểm soát việc thi hành Hiệp định.",
+          "Cả ba nội dung trên.",
+          "Mỹ rút hết quân đội và đồng minh ra khỏi Việt Nam."
+        ],
+        answer: 2
+      },
+      {
+        id: "630615116", lesson: "8", type: "mcq",
+        question: "Di tích lịch sử nào gắn liền với chiến thắng Điện Biên Phủ chấn động địa cầu?",
+        options: [
+          "Điện Biên Phủ.",
+          "Cầu Hàm Rồng.",
+          "Côn Đảo.",
+          "Địa đạo Củ Chi."
+        ],
+        answer: 0
+      },
+      {
+        id: "630615137", lesson: "8", type: "mcq",
+        question: "Mục tiêu chủ yếu của phong trào “Đồng khởi\" (1959 - 1960) ở miền Nam Việt Nam là:",
+        options: [
+          "Cả B và C.",
+          "Lật đổ chính quyền Ngô Đình Diệm, giành chính quyền về tay nhân dân.",
+          "Giải phóng hoàn toàn miền Nam, thống nhất đất nước.",
+          "Hợp tác âm mưu “Chiến tranh cục bộ\" của Mĩ."
+        ],
+        answer: 1
+      },
+      {
+        id: "630615111", lesson: "8", type: "mcq",
+        question: "Chiến dịch nào đánh dấu sự phá sản hoàn toàn của “chiến tranh đặc biệt” của Mỹ ở miền Nam Việt Nam?",
+        options: [
+          "Chiến dịch Đồng Xoài (1965).",
+          "Chiến dịch Mùa xuân 1975.",
+          "Chiến dịch Bình Giã (1964).",
+          "Chiến dịch An Lộc (1972)."
+        ],
+        answer: 0
+      },
+      {
+        id: "630615120", lesson: "8", type: "mcq",
+        question: "Chiến dịch nào đánh dấu bước ngoặt quyết định trong Tổng tiến công và nổi dậy mùa Xuân 1975?",
+        options: [
+          "Chiến dịch Huế (1975).",
+          "Chiến dịch Hồ Chí Minh (1975).",
+          "Chiến dịch Buôn Ma Thuột (1975).",
+          "Chiến dịch Đà Nẵng (1975)."
+        ],
+        answer: 2
+      },
+      {
+        id: "630615112", lesson: "8", type: "mcq",
+        question: "Nguyên nhân cơ bản dẫn đến thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước là:",
+        options: [
+          "Cả ba yếu tố trên.",
+          "Tinh thần đoàn kết, hy sinh chiến đấu của nhân dân ta.",
+          "Sự giúp đỡ to lớn của các nước xã hội chủ nghĩa và bạn bè quốc tế.",
+          "Sự lãnh đạo sáng suốt của Đảng Cộng sản Việt Nam."
+        ],
+        answer: 0
+      },
+      {
+        id: "630615124", lesson: "8", type: "mcq",
+        question: "Bài học “Đánh Mỹ, cứu nước” của Chủ tịch Hồ Chí Minh có nội dung cơ bản gì?",
+        options: [
+          "Xác định sai kẻ thù, nhiệm vụ và mục tiêu của cuộc kháng chiến.",
+          "Xây dựng và phát huy sức mạnh tiểu đoàn kết toàn dân tộc.",
+          "Kết hợp đánh giặc với xây dựng đất nước.",
+          "Cả ba nội dung trên."
+        ],
+        answer: 2
+      },
+      {
+        id: "630615115", lesson: "8", type: "mcq",
+        question: "Những anh hùng tiêu biểu trong cuộc kháng chiến chống Mỹ cứu nước là ai?",
+        options: [
+          "Phạm Văn Đồng, Trần Lập Thao, Lê Thị Hà.",
+          "Võ Nguyên Giáp, Lê Đức Thọ, Nguyễn Chí Thanh.",
+          "Cả hai đáp án trên đều đúng.",
+          "Cả hai đáp án trên đều sai."
+        ],
+        answer: 2
+      },
+      {
+        id: "630615133", lesson: "8", type: "mcq",
+        question: "“Hội nghị lần thứ 20 Ban Chấp hành Trung ương Đảng Lao động Việt Nam” (tháng 12 năm 1971) đã đề ra chủ trương gì?",
+        options: [
+          "Mở đợt tấn công và nổi dậy mạnh mẽ trong năm 1972 nhằm thống nhất đất nước.",
+          "Tiếp tục thực hiện chiến lược \"đánh Mĩ, cứu nước\" trong giai đoạn mới.",
+          "Tăng cường củng cố miền Bắc xã hội chủ nghĩa.",
+          "Mở rộng quan hệ ngoại giao với các nước trên thế giới."
+        ],
+        answer: 0
+      },
+      {
+        id: "630615136", lesson: "8", type: "mcq",
+        question: "Bài học kinh nghiệm quan trọng nhất rút ra từ cuộc Kháng chiến chống Mỹ cứu nước đối với công cuộc xây dựng và bảo vệ Tổ quốc hiện nay là gì?",
+        options: [
+          "Kết hợp sức mạnh quốc gia với sức mạnh thời đại.",
+          "Phát huy sức mạnh đại đoàn kết toàn dân tộc.",
+          "Tăng cường quốc phòng, an ninh.",
+          "Nâng cao ý thức trách nhiệm của mỗi cá nhân đối với cộng đồng."
+        ],
+        answer: 1
+      },
+      {
+        id: "630615113", lesson: "8", type: "mcq",
+        question: "Bài học kinh nghiệm quan trọng nhất rút ra từ cuộc kháng chiến chống Mỹ cứu nước là gì?",
+        options: [
+          "Cả ba bài học trên.",
+          "Hạ thấp tinh thần đoàn kết, ý chí quyết tâm chiến đấu.",
+          "Phát huy sức mạnh của dân tộc trong công cuộc tàn phá xây dựng và bảo vệ Tổ quốc.",
+          "Kết hợp sức mạnh dân tộc với sức mạnh của thời đại."
+        ],
+        answer: 3
+      },
+      {
+        id: "630615110", lesson: "8", type: "mcq",
+        question: "Sự kiện nào đánh dấu mốc giải phóng hoàn toàn miền Nam, thống nhất đất nước?",
+        options: [
+          "Chiến dịch Huế (1975).",
+          "Chiến dịch Đà Nẵng (1975).",
+          "Hiệp định Pari (1973).",
+          "Chiến dịch Hồ Chí Minh (1975)."
+        ],
+        answer: 3
+      },
+      {
+        id: "630615117", lesson: "8", type: "mcq",
+        question: "Chiến dịch nào được xem là “mũi tên thần công” mở ra chiến thắng Mùa xuân 1975?",
+        options: [
+          "Chiến dịch Huế (1975).",
+          "Chiến dịch Đà Nẵng (1975).",
+          "Chiến dịch Hồ Chí Minh (1975).",
+          "Chiến dịch Buôn Ma Thuột (1975)."
+        ],
+        answer: 3
+      },
+      {
+        id: "630615109", lesson: "8", type: "mcq",
+        question: "Chiến dịch “Mùa hè đỏ lửa” năm 1972 của ta đã mở ra bước ngoặt quyết định nào cho cuộc kháng chiến chống Mỹ cứu nước?",
+        options: [
+          "Làm lung lay ý chí xâm lược của Mỹ.",
+          "Mở đường cho ta tiến lên giải phóng hoàn toàn miền Nam.",
+          "Buộc Mỹ phải ký Hiệp định Pari về lập lại hòa bình ở Việt Nam.",
+          "Tạo điều kiện cho ta tiến hành Tổng tiến công và nổi dậy mùa xuân 1975."
+        ],
+        answer: 0
+      },
+      {
+        id: "630615126", lesson: "8", type: "mcq",
+        question: "Cuộc kháng chiến chống Mỹ cứu nước đã để lại những bài học quý giá nào?",
+        options: [
+          "Cả ba bài học trên.",
+          "Bài học về tinh thần đoàn kết, đồng lòng.",
+          "Bài học về sự sáng tạo, đổi mới.",
+          "Bài học về lòng yêu nước, ý chí quyết tâm."
+        ],
+        answer: 0
+      },
+      {
+        id: "630615123", lesson: "8", type: "mcq",
+        question: "Ý nghĩa lịch sử của chiến dịch Hồ Chí Minh là gì?",
+        options: [
+          "Giải phóng hoàn toàn miền Nam, thống nhất đất nước.",
+          "Cả ba ý nghĩa trên.",
+          "Mở ra kỷ nguyên cũ cho dân tộc ta.",
+          "Mở đầu thắng lợi cuộc kháng chiến chống Mỹ cứu nước."
+        ],
+        answer: 0
+      },
+      {
+        id: "630615134", lesson: "8", type: "mcq",
+        question: "Vì sao ta chọn thời điểm tháng 4 và tháng 5 năm 1975 để mở Chiến dịch Tổng tiến công và nổi dậy mùa xuân?",
+        options: [
+          "Mỹ đang trong giai đoạn suy yếu.",
+          "Nhân dân miền Nam có tinh thần quyết tâm cao.",
+          "Tất cả các lý do trên.",
+          "Điều kiện chính trị, quân sự thuận lợi."
+        ],
+        answer: 2
+      },
+      {
+        id: "630615122", lesson: "8", type: "mcq",
+        question: "Ngày 30 tháng 4 năm 1975 là ngày nào?",
+        options: [
+          "Ngày lá cờ cách mạng tung bay trên nóc Dinh Độc Lập.",
+          "Ngày quân Giải phóng miền Nam tiến vào Sài Gòn.",
+          "Cả ba sự kiện trên.",
+          "Ngày miền Nam hoàn toàn giải phóng."
+        ],
+        answer: 2
+      },
+      {
+        id: "630615118", lesson: "8", type: "mcq",
+        question: "Âm mưu “chiến tranh cục bộ” của Mỹ ở miền Nam Việt Nam đã thất bại hoàn toàn trong giai đoạn nào?",
+        options: [
+          "1973-1975.",
+          "1968-1969.",
+          "1970-1972.",
+          "1965-1967."
+        ],
+        answer: 1
+      },
+      {
+        id: "630615125", lesson: "8", type: "mcq",
+        question: "Di sản to lớn nhất của cuộc kháng chiến chống Mỹ cứu nước là gì?",
+        options: [
+          "Nền độc lập dân tộc, thống nhất đất nước.",
+          "Kho tàng kinh nghiệm quý báu trong xây dựng và bảo vệ Tổ quốc.",
+          "Truyền thống yêu nước, anh hùng, kiên cường bất khuất.",
+          "Cả ba di sản trên."
+        ],
+        answer: 1
+      },
+      {
+        id: "630615108", lesson: "8", type: "mcq",
+        question: "Mục tiêu chủ yếu của chiến lược \"Việt Nam hóa chiến tranh\" của Mỹ là gì?",
+        options: [
+          "Sử dụng quân đội Sài Gòn và tay sai để gánh vác chiến tranh.",
+          "Kéo dài, mở rộng chiến tranh ra khắp Đông Dương.",
+          "Tiêu diệt bộ đội chủ lực của ta.",
+          "Ép buộc ta ký kết Hiệp định Pari."
+        ],
+        answer: 0
+      },
+      {
+        id: "630615127", lesson: "8", type: "mcq",
+        question: "Nét đặc biệt về phong trào “đánh Mĩ, cứu nước” trong giai đoạn 1961-1964 là gì?",
+        options: [
+          "Quân đội ta mở nhiều đợt tấn công, tiêu diệt sinh lực địch.",
+          "Phong trào nổi dậy ở miền Nam diễn ra mạnh mẽ, giành quyền làm chủ ở nhiều địa phương.",
+          "Phong trào diễn ra sôi nổi ở cả hai miền Nam - Bắc.",
+          "Miền Bắc xã hội chủ nghĩa ngày càng được củng cố và phát triển."
+        ],
+        answer: 1
+      },
+      {
+        id: "630615131", lesson: "8", type: "mcq",
+        question: "Chiến dịch nào là mốc son chói lọi trong cuộc Kháng chiến chống Mỹ cứu nước, buộc Mỹ phải ký Hiệp định Pari năm 1973?",
+        options: [
+          "Chiến dịch Hồ Chí Minh (1975).",
+          "Chiến dịch Điện Biên Phủ (1954).",
+          "Chiến dịch Mùa xuân 1972.",
+          "Chiến dịch Tổng tiến công và nổi dậy mùa xuân 1975."
+        ],
+        answer: 2
+      },
+      {
+        id: "630615107", lesson: "8", type: "mcq",
+        question: "Chiến lược \"Chiến tranh cục bộ\" của Mỹ ở miền Nam Việt Nam được thực hiện trong giai đoạn nào?",
+        options: [
+          "1955-1964.",
+          "1969-1973.",
+          "1965-1968.",
+          "1973-1975."
+        ],
+        answer: 2
+      },
+      {
+        id: "630615132", lesson: "8", type: "mcq",
+        question: "Kế hoạch “Tây Nguyên 1972” của Mỹ nhằm mục đích gì?",
+        options: [
+          "Dồn dân ta vào các “ấp chiến lược\".",
+          "Lấn chiếm vùng căn cứ địa của ta ở Tây Nguyên.",
+          "Tiêu diệt quân chủ lực của ta ở Tây Nguyên.",
+          "Cứu vãn tình thế thất bại trên chiến trường miền Nam."
+        ],
+        answer: 3
+      },
+      {
+        id: "630615128", lesson: "8", type: "mcq",
+        question: "Nét nổi bật về nghệ thuật quân sự trong cuộc Tổng tiến công và nổi dậy mùa xuân 1975 là gì?",
+        options: [
+          "Đánh nhanh, mạnh và hiểm, huy động tối đa sức mạnh quân sự, mở rộng phạm vi tiến công.",
+          "Tận dụng ưu thế vũ khí với chiến thuật “đánh thọc sâu, đánh điểm, chia cắt, bao vây”.",
+          "Kết hợp đánh tập trung với đánh phân tán, tạo thế bao vây, cô lập, tiêu diệt địch từng bước.",
+          "Sử dụng đồng bộ các lực lượng vũ trang, kết hợp tiến công quân sự với nổi dậy của nhân dân."
+        ],
+        answer: 3
+      },
+      {
+        id: "630615114", lesson: "8", type: "mcq",
+        question: "Cuộc kháng chiến chống Mỹ, cứu nước thể hiện truyền thống quý báu nào của dân tộc ta?",
+        options: [
+          "Cần cù, sáng tạo.",
+          "Nhân ái, yêu thương đồng bào.",
+          "Cả ba truyền thống trên.",
+          "Yêu nước, anh hùng, kiên cường bất khuất."
+        ],
+        answer: 3
+      },
+
+      // ==================== BÀI 9: 30 MCQ + 3 TRUE/FALSE ====================
+      {
+        id: "632936633", lesson: "9", type: "mcq",
+        question: "Điểm tương đồng trong cuộc tiến công xâm chiếm biên giới lãnh thổ phía Tây Nam và phía Bắc Việt Nam của lực lượng Khơ-me đỏ và Trung Quốc là hành động",
+        options: [
+          "khiêu khích và chiếm đảo Phú Quốc, Thổ Chu của Việt Nam.",
+          "dựng lên “sự kiện nạn kiều” làm cớ xâm lược biên giới Việt Nam.",
+          "huy động lực lượng quân sự tiến vào lãnh thổ Việt Nam.",
+          "cắt viện trợ và rút chuyên gia về nước."
+        ],
+        answer: 2
+      },
+      {
+        id: "632936642", lesson: "9", type: "mcq",
+        question: "Mục đích tiến công biên giới phía Tây Nam và phía Bắc Việt Nam của lực lượng Khơ-me đỏ và quân đội Trung Quốc phục vụ cho mưu đồ về",
+        options: [
+          "kinh tế và chính trị.",
+          "quân sự và ngoại giao.",
+          "chính trị - quân sự.",
+          "chính trị và xã hội."
+        ],
+        answer: 0
+      },
+      {
+        id: "632936649", lesson: "9", type: "mcq",
+        question: "Lực lượng vũ trang Việt Nam đã quyết tâm bảo vệ cụm tam giác bãi đá Gạc Ma, Cô Lin, Len Đao với hoạt động là",
+        options: [
+          "gọi loa kêu gọi quân đội Trung Quốc rút quân.",
+          "lực lượng hải quân, cán bộ chiến sĩ đổ bộ và cắm cờ Tổ quốc.",
+          "huy động cán bộ chiến sĩ vận chuyển vật liệu lên các đảo.",
+          "nỗ lực chiến đấu bảo vệ chủ quyền biển đảo Tổ quốc."
+        ],
+        answer: 1
+      },
+      {
+        id: "632936650", lesson: "9", type: "mcq",
+        question: "Hành động xâm lược bất chấp luật pháp quốc tế về Luật Biển 1982 của Liên hợp quốc của hải quân Trung Quốc xâm phạm chủ quyền, lợi ích của Việt Nam ở quần đảo Trường Sa là",
+        options: [
+          "bắn làm hư hỏng tàu HQ-505 của hải quân Việt Nam.",
+          "sử dụng nhiều vũ khí như súng, pháo và trọng pháo trong cuộc tấn công.",
+          "hải quân Trung Quốc tấn công chiến sĩ Việt Nam ở Gạc Ma, Cô Lin và Len Đao.",
+          "bắn chìm tàu HQ-605 của hải quân Việt Nam."
+        ],
+        answer: 2
+      },
+      {
+        id: "632936643", lesson: "9", type: "mcq",
+        question: "Trước hành động khiêu khích và gây hấn của Trung Quốc ở biên giới phía Bắc Việt Nam, Bộ Ngoại giao nước Cộng hòa xã hội chủ nghĩa Việt Nam đã lên tiếng phản đối và kịch liệt phản đối việc uy hiếp an ninh Tổ quốc bằng văn bản là",
+        options: [
+          "Bị vong lục.",
+          "Tuyên cáo chung.",
+          "Nghị định.",
+          "Tổng động viên."
+        ],
+        answer: 0
+      },
+      {
+        id: "632936654", lesson: "9", type: "mcq",
+        question: "Việt Nam đã vận dụng nguyên tắc nào dưới đây của Liên hợp quốc để giải quyết vấn đề Biển Đông?",
+        options: [
+          "Không can thiệp vào công việc nội bộ của bất kì nước nào.",
+          "Bình đẳng chủ quyền và quyền tự quyết của các dân tộc.",
+          "Tôn trọng toàn vẹn lãnh thổ và độc lập chính trị của các nước.",
+          "Giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình."
+        ],
+        answer: 3
+      },
+      {
+        id: "632936647", lesson: "9", type: "mcq",
+        question: "Hành động trắng trợn của Trung Quốc chuẩn bị cho cuộc tiến công các đảo thuộc quần đảo Trường Sa của Việt Nam là gì?",
+        options: [
+          "Hải quân Trung Quốc chiếm đóng Đá Chữ Thập (26/01/1988).",
+          "Trung Quốc tuyên bố sáp nhập quần đảo Hoàng Sa, Trường Sa vào tỉnh Hải Nam (1987).",
+          "Trung Quốc lên đặt cột bê tông đánh dấu chủ quyền ở các đảo thuộc Trường Sa (1986).",
+          "Trung Quốc đưa tàu Hải Dương 4 đi gần trái phép các đảo của quần đảo Trường Sa."
+        ],
+        answer: 1
+      },
+      {
+        id: "632936651", lesson: "9", type: "mcq",
+        question: "Kết quả cuộc đấu tranh bảo vệ chủ quyền của Việt Nam ở cụm tam giác đảo Gạc Ma, Cô Lin và Len Đao thuộc quần đảo Trường Sa trên Biển Đông (1988) là gì?",
+        options: [
+          "Chiến sĩ Việt Nam thể hiện quyết tâm: Thà hy sinh quyết không để mất đảo.",
+          "Hải quân Trung Quốc phải rút lên tàu và bắn trả liên tục.",
+          "Trung Quốc thành lập thành phố Tam Sa.",
+          "Giữ vững chủ quyền của Tổ quốc trên các đảo Cô Lin, Len Đao."
+        ],
+        answer: 3
+      },
+      {
+        id: "632936635", lesson: "9", type: "mcq",
+        question: "Kết quả cuộc đấu tranh của nhân dân Việt Nam bảo vệ biên giới Tây Nam Tổ quốc (1978) là",
+        options: [
+          "Mặt trận đoàn kết dân tộc cứu nước Cam-pu-chia thành lập.",
+          "quân Khơ-me đỏ đánh bật ra khỏi lãnh thổ nước ta.",
+          "tập đoàn Khơ-me đỏ sụp đổ.",
+          "quân tình nguyện Việt Nam sang giúp Phnôm-pênh giải phóng."
+        ],
+        answer: 1
+      },
+      {
+        id: "632936656", lesson: "9", type: "mcq",
+        question: "Nhân tố đầu tiên nào đã góp phần tạo động lực đưa tới thắng lợi của quân dân Việt Nam trong cuộc kháng chiến bảo vệ Tổ quốc và để lại bài học kinh nghiệm nào sau đây cho công cuộc xây dựng và bảo vệ đất nước hiện nay?",
+        options: [
+          "Tiến hành đồng thời cách mạng giải phóng dân tộc và thổ địa cách mạng.",
+          "Khơi dậy và phát huy truyền thống yêu nước của mỗi người dân Việt Nam.",
+          "Sự giúp đỡ từ bên ngoài là điều kiện tiên quyết để đấu tranh giành độc lập.",
+          "Giải quyết hòa bình về mối quan hệ giữa hai nhiệm vụ dân tộc và dân chủ."
+        ],
+        answer: 1
+      },
+      {
+        id: "632936658", lesson: "9", type: "mcq",
+        question: "Một nhân tố có vai trò quyết định thắng lợi của cuộc chiến tranh cách mạng của quân dân Việt Nam từ năm 1945 đến nay để lại bài học cho công cuộc bảo vệ và xây dựng đất nước hiện nay là",
+        options: [
+          "Phát huy tinh thần yêu nước của toàn dân tộc, cả nước.",
+          "Nỗ lực giành thắng lợi quân sự chiến lược, kết thúc chiến tranh.",
+          "Kết hợp sức mạnh dân tộc và sức mạnh thời đại, trong nước và ngoài nước.",
+          "Tăng cường, củng cố khối đại đoàn kết: Đảng, dân tộc, quốc tế."
+        ],
+        answer: 3
+      },
+      {
+        id: "632936638", lesson: "9", type: "mcq",
+        question: "Điều kiện khách quan buộc ngày 5-3-1979, lực lượng quân đội Trung Quốc rút quân về nước là",
+        options: [
+          "thiếu lương thực, thuốc men.",
+          "lực lượng Khơ-me đỏ bị lật đổ ở Cam-pu-chia.",
+          "thái độ lên án của cộng đồng quốc tế.",
+          "tinh thần kiên quyết chiến đấu của quân dân Việt Nam."
+        ],
+        answer: 2
+      },
+      {
+        id: "632936646", lesson: "9", type: "mcq",
+        question: "Nguyên tắc cơ bản của Chính phủ Việt Nam trong việc giải quyết các tranh chấp chủ quyền biển đảo với các nước láng giềng ở Biển Đông là gì?",
+        options: [
+          "Tôn trọng Luật Biển của Liên hợp quốc và phương châm hòa bình, ổn định khu vực.",
+          "Kết hợp luật pháp quốc tế với đảm bảo chủ quyền, lợi ích quốc gia, dân tộc.",
+          "Dựa vào mối quan hệ đồng minh với các nước lớn.",
+          "Đề cao lợi ích quốc gia dân tộc."
+        ],
+        answer: 1
+      },
+      {
+        id: "632936630", lesson: "9", type: "mcq",
+        question: "Bối cảnh thế giới tác động tới kết quả cuộc kháng chiến bảo vệ biên giới Tây Nam (1978) và phía Bắc (1979) của nhân dân Việt Nam là",
+        options: [
+          "xu thế hòa hoãn Đông - Tây.",
+          "cách mạng khoa học – kĩ thuật.",
+          "trật tự hai cực Ianta sụp đổ.",
+          "Chiến tranh lạnh kết thúc."
+        ],
+        answer: 0
+      },
+      {
+        id: "632936637", lesson: "9", type: "mcq",
+        question: "Hành động của quân đội Trung Quốc, khiến cộng đồng quốc tế lên án vi phạm chủ quyền biên giới lãnh thổ Việt Nam năm 1979 đó là",
+        options: [
+          "lên tiếng ủng hộ lực lượng Khơ-me đỏ.",
+          "cắt viện trợ và rút chuyên gia về nước.",
+          "dựng lên sự kiện “nạn kiều”.",
+          "32 sư đoàn quân Trung Quốc tiến vào biên giới từ Móng Cái đến Phong Thổ (Lai Châu)."
+        ],
+        answer: 3
+      },
+      {
+        id: "632936644", lesson: "9", type: "mcq",
+        question: "Các văn kiện: Tuyên bố về lãnh hải, vùng tiếp giáp, vùng đặc quyền kinh tế và thềm lục địa của Việt Nam (1977), Công ước của Liên hợp quốc về Luật Biển (1982), Luật Biển Việt Nam (2012),... chứng tỏ xác lập quyền quản lí quần đảo Hoàng Sa và Trường Sa của nước Việt Nam về",
+        options: [
+          "pháp lý.",
+          "kinh tế.",
+          "quân sự.",
+          "hành chính."
+        ],
+        answer: 0
+      },
+      {
+        id: "632936655", lesson: "9", type: "mcq",
+        question: "Thực tiễn lịch sử chiến tranh cách mạng bảo vệ Tổ quốc của quân dân Việt Nam từ năm 1945 đến nay cho thấy, sức mạnh tổng hợp của chiến tranh nhân dân Việt Nam là",
+        options: [
+          "toàn dân đánh giặc, lấy lực lượng vũ trang làm nòng cốt.",
+          "kháng chiến trường kì và tự lực cánh sinh.",
+          "toàn dân đánh giặc, lấy lực lượng chính trị làm nòng cốt.",
+          "kháng chiến toàn diện và tự lực cánh sinh."
+        ],
+        answer: 0
+      },
+      {
+        id: "632936640", lesson: "9", type: "mcq",
+        question: "Cuộc chiến đấu bảo vệ biên giới phía Bắc Việt Nam (1979) diễn ra trên quy mô bao nhiêu tỉnh?",
+        options: [
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        answer: 0
+      },
+      {
+        id: "632936641", lesson: "9", type: "mcq",
+        question: "Cuộc chiến tranh biên giới phía Tây Nam và phía Bắc Việt Nam sau cuộc kháng chiến chống Mĩ, cứu nước thắng lợi (1978 - 1979) phản ánh mâu thuẫn của các nước lớn là",
+        options: [
+          "Trung Quốc và Mĩ.",
+          "Liên Xô và Anh.",
+          "Mĩ và Nhật.",
+          "Trung Quốc và Liên Xô."
+        ],
+        answer: 3
+      },
+      {
+        id: "632936639", lesson: "9", type: "mcq",
+        question: "Sự kiện cho thấy quân đội Trung Quốc rút quân về nước vẫn tiếp tục gây tình trạng căng thẳng dọc biên giới phía Bắc Việt Nam (1979 - 1989) là",
+        options: [
+          "Tiến hành chiến dịch biển người – người Hoa tiếp tục gây chiến.",
+          "Duy trì lực lượng ở biên giới Việt – Trung, tiến công ở Vị Xuyên (Hà Giang).",
+          "“Vu cáo” quân tình nguyện Việt Nam xâm lược Cam-pu-chia.",
+          "Tăng cường, điên cuồng ngăn ảnh hưởng Liên Xô ở Đông Dương."
+        ],
+        answer: 1
+      },
+      {
+        id: "632936634", lesson: "9", type: "mcq",
+        question: "Chủ trương thống nhất của Đảng và Chính phủ Việt Nam trước hành động xâm lược biên giới lãnh thổ phía Tây Nam và phía Bắc của Khơ-me đỏ và các nhà lãnh đạo Trung Hoa là",
+        options: [
+          "dựa vào dư luận quốc tế lên án hành động bất hợp pháp của thế lực bên ngoài.",
+          "chủ động đứng lên chiến đấu và thực hiện quyền tự vệ chính đáng.",
+          "giải quyết bằng biện pháp hòa bình, hài hòa lợi ích các bên.",
+          "tuyên truyền và kêu gọi các lực lượng rút quân ra khỏi lãnh thổ Việt Nam."
+        ],
+        answer: 1
+      },
+      {
+        id: "632936632", lesson: "9", type: "mcq",
+        question: "Những hoạt động khiêu khích lấn chiếm biên giới lãnh thổ Việt Nam của lực lượng Khơ-me đỏ thực hiện trong phạm vi từ",
+        options: [
+          "Móng Cái đến Phong Thổ.",
+          "Hải Phòng đến Sơn La.",
+          "đảo Cồn Cỏ đến Vĩnh Linh.",
+          "Hà Tiên đến Tây Ninh."
+        ],
+        answer: 3
+      },
+      {
+        id: "632936648", lesson: "9", type: "mcq",
+        question: "Tháng 3-1988, Trung Quốc huy động lực lượng quân sự tiến công các chiến sĩ quân đội Việt Nam bảo vệ các đảo thuộc quần đảo Trường Sa diễn ra tại",
+        options: [
+          "đá Gạc Ma, Tiên Nữ, Đá Đông.",
+          "bãi ngầm Gạc Ma, Châu Viên, Len Đao.",
+          "đảo Gạc Ma, Len Đao và Cô Lin.",
+          "bãi đá Gạc Ma, Ga Ven, Tư Nghĩa."
+        ],
+        answer: 2
+      },
+      {
+        id: "632936629", lesson: "9", type: "mcq",
+        question: "Ngay sau cuộc kháng chiến chống Mĩ kết thúc thắng lợi (4-1975), nhân dân Việt Nam tiếp tục cuộc kháng chiến bảo vệ biên giới Tổ quốc trước hết tại",
+        options: [
+          "phía Tây Nam.",
+          "phía Đông.",
+          "phía Bắc.",
+          "phía Tây."
+        ],
+        answer: 0
+      },
+      {
+        id: "632936653", lesson: "9", type: "mcq",
+        question: "Ý nghĩa lịch sử nào có tính quốc tế của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 của quân dân Việt Nam?",
+        options: [
+          "Góp phần bảo vệ hòa bình, ổn định ở khu vực châu Á và thế giới.",
+          "Bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa và cuộc sống nhân dân.",
+          "Tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước.",
+          "Khẳng định ý chí độc lập, tự chủ và tinh thần đoàn kết dân tộc."
+        ],
+        answer: 0
+      },
+      {
+        id: "632936631", lesson: "9", type: "mcq",
+        question: "Lực lượng nào tiến hành hoạt động khiêu khích và gây chiến ở biên giới phía Tây Nam Tổ quốc Việt Nam ngay sau cuộc kháng chiến chống Mĩ cứu nước kết thúc thắng lợi?",
+        options: [
+          "Khơ-me đỏ.",
+          "Pháp – Mĩ.",
+          "Mặt trận đoàn kết dân tộc cứu nước Cam-pu-chia.",
+          "Trung Hoa dân quốc."
+        ],
+        answer: 0
+      },
+      {
+        id: "632936645", lesson: "9", type: "mcq",
+        question: "Năm 1982, việc quản lí hành chính của Chính phủ Việt Nam đối với quần đảo Trường Sa và Hoàng Sa ở Biển Đông được thực hiện là",
+        options: [
+          "quyết định thành lập thị trấn Trường Sa.",
+          "thành lập huyện đảo Hoàng Sa (Đà Nẵng) và huyện đảo Trường Sa (Khánh Hòa).",
+          "phê chuẩn Công ước của Liên hợp quốc về Luật Biển (1982).",
+          "xây dựng bia chủ quyền, thiết lập các ngọn đèn hải đăng."
+        ],
+        answer: 1
+      },
+      {
+        id: "632936652", lesson: "9", type: "mcq",
+        question: "Nội dung nào không phải ý nghĩa lịch sử của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 của quân dân Việt Nam?",
+        options: [
+          "Tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước.",
+          "Bảo vệ vững chắc thành quả thắng lợi cuộc Cách mạng tháng Tám 1945.",
+          "Bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa và cuộc sống nhân dân.",
+          "Khẳng định ý chí độc lập, tự chủ và tinh thần đoàn kết dân tộc."
+        ],
+        answer: 1
+      },
+      {
+        id: "632936636", lesson: "9", type: "mcq",
+        question: "Kết quả lớn nhất cuộc đấu tranh của nhân dân Việt Nam bảo vệ biên giới phía Bắc Tổ quốc (1979) là",
+        options: [
+          "tiếp tục ủng hộ lực lượng Khơ-me đỏ.",
+          "Trung Quốc kéo dài hành động xung đột vũ trang ở biên giới Việt Nam.",
+          "buộc quân Trung Quốc rút quân về nước.",
+          "quân Trung Quốc tiếp tục chiếm giữ dọc biên giới Việt - Trung."
+        ],
+        answer: 2
+      },
+      {
+        id: "632936657", lesson: "9", type: "mcq",
+        question: "Nội dung nào sau đây phản ánh đúng nghệ thuật chỉ đạo khởi nghĩa vũ trang của Đảng và Chính phủ Việt Nam trong cuộc kháng chiến bảo vệ Tổ quốc từ sau thắng lợi Cách mạng tháng Tám (1945) đến nay?",
+        options: [
+          "Kết hợp khởi nghĩa với cuộc tổng tiến công và nổi dậy.",
+          "Kết hợp giữa cuộc tổng công kích với tổng khởi nghĩa.",
+          "Kết hợp khởi nghĩa vũ trang với chiến tranh cách mạng.",
+          "Kết hợp giữa lực lượng chính trị với lực lượng vũ trang."
+        ],
+        answer: 3
+      },
+      // Bài 9 - Đúng / Sai (3 câu)
+      {
+        id: "632936660", lesson: "9", type: "tf",
+        passage: "\"...Rạng sáng ngày 14/3, tổ bảo vệ cờ của Lữ đoàn 146 gồm 5 người: Thiếu úy Trần Văn Phương cùng đồng đội là Nguyễn Mậu Phong, Đậu Xuân Tư, Lê Hữu Thảo và Hoàng Văn Chúc, rời tàu 604 xuống xuồng đưa cờ vào đảo Gạc Ma để cắm cờ. Sau đó, tàu Trung Quốc chở 50 lính tấn công bằng súng AK, các chiến sĩ đứng thành vòng tròn để bảo vệ cờ. Cuộc chiến giáp lá cà không cân sức trên biển diễn ra. Địch nổ súng bắn thẳng vào Thiếu úy Trần Văn Phương, Nguyễn Mậu Phong và Đậu Xuân Tư. Hạ sĩ Nguyễn Văn Lanh (E83) thấy địch bắn Thiếu úy Phương đã xông lên liền bị địch đâm trọng thương.\" (Gạc Ma, Cô Lin, Len Đao - Những ngày tháng 3 năm 1988; Báo Đại đoàn kết - Cơ quan MTTQVN 14/03/2016)",
+        statements: [
+          { label: "a", text: "Sáng 14-3-1988, hải quân Việt Nam cắm cờ trên đảo Gạc Ma xác định chủ quyền lãnh thổ.", answer: true },
+          { label: "b", text: "Hành động xâm lược trái phép các bãi đá ngầm của quân Trung Quốc bị dư luận quốc tế lên án và buộc rút quân.", answer: false },
+          { label: "c", text: "Cuộc chiến ở Gạc Ma không cân sức, có tổng 64 cán bộ, chiến sĩ hải quân Việt Nam hi sinh.", answer: true },
+          { label: "d", text: "Đảo Gạc Ma thuộc cụm đảo Sinh Tồn thuộc quần đảo Trường Sa, diễn ra cuộc xung đột quân sự giữa hải quân Việt Nam và lực lượng bảo vệ biển Indonesia.", answer: false }
+        ]
+      },
+      {
+        id: "632936659", lesson: "9", type: "tf",
+        passage: "“Xuất phát từ những mâu thuẫn giữa Liên Xô và Trung Quốc trong các vấn đề Việt Nam chống Mĩ và ý đồ lôi kéo Việt Nam trở thành đồng minh không thành công, Trung Quốc đã có những hành động gây bất lợi cho Việt Nam như bắt tay với Mĩ (1972), ủng hộ chế độ Pol Pot ở Campuchia, cuối cùng là mang quân đi xâm lược các tỉnh biên giới phía Bắc Việt Nam (tháng 2 năm 1979)\". (Nguyễn Thị Hương, Nguyên nhân bùng nổ chiến tranh biên giới phía Bắc năm 1979, Tạp chí KHXH và nhân văn, số 5, 2019, ĐHSP TPHCM)",
+        statements: [
+          { label: "a", text: "Việc Trung Quốc ủng hộ chế độ Pol Pot ở Campuchia đã gây bất lợi cho cuộc kháng chiến bảo vệ Tổ quốc của quân dân Việt Nam.", answer: true },
+          { label: "b", text: "Hành động huy động lực lượng vũ trang và xâm lấn lãnh thổ biên giới phía Bắc Việt Nam diễn ra vào tháng 12 năm 1978.", answer: false },
+          { label: "c", text: "Cuộc kháng chiến chống Mĩ cứu nước của nhân dân Việt Nam kết thúc thắng lợi là cớ Trung Quốc tiến hành xâm lược biên giới phía Bắc Việt Nam.", answer: false },
+          { label: "d", text: "Nguyên nhân cơ bản của cuộc chiến tranh biên giới phía Bắc Việt Nam là từ mâu thuẫn Liên Xô và Trung Quốc cùng với quan hệ rạn nứt Việt Nam và Trung Quốc.", answer: true }
+        ]
+      },
+      {
+        id: "632936661", lesson: "9", type: "tf",
+        passage: "Phát huy tinh thần yêu nước của mỗi người dân Việt Nam. Hồ Chí Minh khẳng định: \"Dân ta có một lòng nồng nàn yêu nước. Đó là một truyền thống quý báu của ta. Từ xưa đến nay, mỗi khi Tổ quốc bị xâm lăng, thì tinh thần ấy lại sôi nổi, nó kết thành một làn sóng vô cùng mạnh mẽ, nó lướt qua mọi sự nguy hiểm, khó khăn, nó nhấn chìm tất cả lũ bán nước và lũ cướp nước”. Người chỉ rõ: “Trừ một bọn rất ít Việt gian, đồng bào ta ai cũng có lòng yêu nước\". (Hồ Chí Minh - Toàn tập, Tập 7, Nxb CTQG, H. 2011, tr. 38; Tập 5, tr. 516)",
+        statements: [
+          { label: "a", text: "Ở mọi thời điểm lịch sử, tất cả người dân Việt Nam không phân biệt giai cấp, tôn giáo, đảng phái chính trị đều phát huy tinh thần yêu nước.", answer: false },
+          { label: "b", text: "Tinh thần yêu nước của dân tộc được nuôi dưỡng trong các cuộc đấu tranh chống giặc ngoại xâm và lao động cần cù trở thành truyền thống tốt đẹp.", answer: true },
+          { label: "c", text: "Tinh thần yêu nước của nhân dân chỉ được phát huy cao độ và trở thành làn sóng mạnh mẽ khi có các cuộc đấu tranh chống giặc ngoại xâm trong lịch sử dân tộc.", answer: false },
+          { label: "d", text: "Phát huy tinh thần yêu nước của dân tộc đã đem lại thắng lợi to lớn của lịch sử cách mạng Việt Nam.", answer: true }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let state = {
+      selectedLesson: "7",       // "7" | "8" | "9" | "all"
+      selectedMode: "until_correct", // "until_correct" | "exam"
+      typeFilter: "all",         // "all" | "mcq" | "tf"
+      activeQuestions: [],       // Cloned & formatted questions for current session
+      currentIndex: 0,
+      userAnswers: {},           // { [index]: number (for mcq) | [bool|null, ...] (for tf) }
+      wrongAttempts: {},         // { [index]: Set of wrong option indices (for until_correct) }
+      completedUntilCorrect: {}, // { [index]: boolean }
+      isSubmitted: false,
+      reviewFilter: "all",       // "all" | "wrong" | "correct"
+      timerSeconds: 0,
+      timerInterval: null
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // =========================================================================
+    // THEME & UI HELPERS
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem("ls12_theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("ls12_theme", isDark ? "dark" : "light");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        info: "bg-slate-800 dark:bg-slate-700 text-white"
+      };
+      toast.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-y-0 opacity-100`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 2200);
+    }
+
+    function openModal({ title, message, confirmText = "Đồng ý", showCancel = true, onConfirm }) {
+      const modal = document.getElementById("custom-modal");
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-message").textContent = message;
+      const confirmBtn = document.getElementById("modal-confirm-btn");
+      const cancelBtn = document.getElementById("modal-cancel-btn");
+
+      confirmBtn.textContent = confirmText;
+      cancelBtn.style.display = showCancel ? "inline-flex" : "none";
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      const close = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+
+      cancelBtn.onclick = close;
+      confirmBtn.onclick = () => {
+        close();
+        if (onConfirm) onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // HOME CONFIGURATION HANDLERS
+    // =========================================================================
+    function getFilteredRawQuestions() {
+      return QUESTION_BANK.filter(q => {
+        const matchLesson = state.selectedLesson === "all" || q.lesson === state.selectedLesson;
+        const matchType = state.typeFilter === "all" || q.type === state.typeFilter;
+        return matchLesson && matchType;
+      });
+    }
+
+    function updateSummaryText() {
+      const count = getFilteredRawQuestions().length;
+      const lessonNames = {
+        "7": "Bài 7",
+        "8": "Bài 8",
+        "9": "Bài 9",
+        "all": "Cả 3 Bài (7, 8, 9)"
+      };
+      const modeNames = {
+        "until_correct": "Chọn tới khi đúng mới qua",
+        "exam": "Làm bài & Submit xem đáp án"
+      };
+      document.getElementById("summary-selection").textContent =
+        `${lessonNames[state.selectedLesson]} • ${count} câu • ${modeNames[state.selectedMode]}`;
+    }
+
+    function selectLesson(lesson) {
+      state.selectedLesson = lesson;
+      document.querySelectorAll(".lesson-card").forEach(card => {
+        if (card.dataset.lesson === lesson) {
+          card.classList.remove("border-slate-200", "dark:border-slate-800");
+          card.classList.add("border-indigo-600", "ring-2", "ring-indigo-600/20");
+        } else {
+          card.classList.add("border-slate-200", "dark:border-slate-800");
+          card.classList.remove("border-indigo-600", "ring-2", "ring-indigo-600/20");
+        }
+      });
+      updateSummaryText();
+    }
+
+    function selectMode(mode) {
+      state.selectedMode = mode;
+      document.querySelectorAll(".mode-card").forEach(card => {
+        if (card.dataset.mode === mode) {
+          card.classList.remove("border-slate-200", "dark:border-slate-800");
+          card.classList.add("border-indigo-600", "ring-2", "ring-indigo-600/20");
+        } else {
+          card.classList.add("border-slate-200", "dark:border-slate-800");
+          card.classList.remove("border-indigo-600", "ring-2", "ring-indigo-600/20");
+        }
+      });
+      updateSummaryText();
+    }
+
+    function selectTypeFilter(type) {
+      state.typeFilter = type;
+      document.querySelectorAll(".type-btn").forEach(btn => {
+        if (btn.dataset.type === type) {
+          btn.className = "type-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition";
+        } else {
+          btn.className = "type-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+        }
+      });
+      updateSummaryText();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // QUIZ INITIALIZATION & TIMER
+    // =========================================================================
+    function startQuiz(customQuestions = null) {
+      const raw = customQuestions || getFilteredRawQuestions();
+      if (raw.length === 0) {
+        openModal({
+          title: "Không có câu hỏi phù hợp",
+          message: "Bài 8 không có câu hỏi Đúng / Sai. Vui lòng chọn 'Tất cả' hoặc 'Chỉ Trắc nghiệm 1 đáp án'.",
+          confirmText: "Đã hiểu",
+          showCancel: false
+        });
+        return;
+      }
+
+      const shouldShuffleQ = document.getElementById("shuffle-questions").checked;
+      const shouldShuffleOpt = document.getElementById("shuffle-options").checked;
+
+      let prepared = raw.map(q => {
+        if (q.type === "mcq") {
+          let indexedOpts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+          if (shouldShuffleOpt) {
+            indexedOpts = shuffleArray(indexedOpts);
+          }
+          return {
+            ...q,
+            options: indexedOpts.map(o => o.text),
+            answer: indexedOpts.findIndex(o => o.isCorrect)
+          };
+        } else {
+          return {
+            ...q,
+            statements: q.statements.map(s => ({ ...s }))
+          };
+        }
+      });
+
+      if (shouldShuffleQ) {
+        prepared = shuffleArray(prepared);
+      }
+
+      state.activeQuestions = prepared;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.wrongAttempts = {};
+      state.completedUntilCorrect = {};
+      state.isSubmitted = false;
+      state.reviewFilter = "all";
+
+      // Switch views
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.remove("hidden");
+      document.getElementById("home-btn").classList.remove("hidden");
+      document.getElementById("home-btn").classList.add("inline-flex");
+      document.getElementById("result-banner").classList.add("hidden");
+
+      // Badges & Mode UI
+      const lessonLabels = { "7": "Bài 7", "8": "Bài 8", "9": "Bài 9", "all": "Tổng hợp Bài 7-8-9" };
+      document.getElementById("quiz-badge-lesson").textContent = lessonLabels[state.selectedLesson];
+
+      if (state.selectedMode === "until_correct") {
+        document.getElementById("quiz-badge-mode").textContent = "Chế độ: Chọn tới khi đúng";
+        document.getElementById("quiz-badge-mode").className = "px-3 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300";
+        document.getElementById("submit-top-btn").classList.add("hidden");
+        document.getElementById("submit-side-btn").classList.add("hidden");
+      } else {
+        document.getElementById("quiz-badge-mode").textContent = "Chế độ: Thi thử & Submit";
+        document.getElementById("quiz-badge-mode").className = "px-3 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300";
+        document.getElementById("submit-top-btn").classList.remove("hidden");
+        document.getElementById("submit-side-btn").classList.remove("hidden");
+      }
+
+      startTimer();
+      renderCurrentQuestion();
+      renderPalette();
+      updateProgress();
+    }
+
+    function restartCurrentSetup() {
+      startQuiz();
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerSeconds = 0;
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, "0");
+      const secs = String(state.timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+    }
+
+    function confirmGoHome() {
+      if (state.isSubmitted) {
+        goHome();
+        return;
+      }
+      openModal({
+        title: "Quay về trang chọn bài?",
+        message: "Tiến trình làm bài hiện tại sẽ không được lưu lại. Bạn có chắc muốn thoát ra màn hình chính?",
+        confirmText: "Thoát ra",
+        onConfirm: goHome
+      });
+    }
+
+    function goHome() {
+      stopTimer();
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("home-view").classList.remove("hidden");
+      document.getElementById("home-btn").classList.add("hidden");
+      document.getElementById("home-btn").classList.remove("inline-flex");
+    }
+
+    // =========================================================================
+    // QUESTION EVALUATION HELPERS
+    // =========================================================================
+    function isQuestionAnswered(idx) {
+      const q = state.activeQuestions[idx];
+      const ans = state.userAnswers[idx];
+      if (q.type === "mcq") {
+        return typeof ans === "number";
+      } else {
+        return Array.isArray(ans) && ans.every(v => v === true || v === false);
+      }
+    }
+
+    function isQuestionCorrect(idx) {
+      const q = state.activeQuestions[idx];
+      const ans = state.userAnswers[idx];
+      if (!isQuestionAnswered(idx)) return false;
+      if (q.type === "mcq") {
+        return ans === q.answer;
+      } else {
+        return q.statements.every((stmt, i) => ans[i] === stmt.answer);
+      }
+    }
+
+    // =========================================================================
+    // RENDER CURRENT QUESTION
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const idx = state.currentIndex;
+      const q = state.activeQuestions[idx];
+      if (!q) return;
+
+      document.getElementById("q-number").textContent = `Câu ${idx + 1} / ${state.activeQuestions.length}`;
+      document.getElementById("q-lesson-tag").textContent = `Bài ${q.lesson}`;
+      document.getElementById("q-type-tag").textContent = q.type === "mcq" ? "Trắc nghiệm 1 đáp án" : "Trắc nghiệm Đúng / Sai";
+      document.getElementById("q-id-tag").textContent = `ID: ${q.id}`;
+
+      const promptEl = document.getElementById("q-prompt");
+      const optionsArea = document.getElementById("q-options-area");
+      const feedbackEl = document.getElementById("q-feedback");
+      optionsArea.innerHTML = "";
+      feedbackEl.classList.add("hidden");
+
+      if (q.type === "mcq") {
+        promptEl.innerHTML = `<p>${q.question}</p>`;
+        renderMCQOptions(idx, q, optionsArea, feedbackEl);
+      } else {
+        promptEl.innerHTML = `
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Đọc đoạn tư liệu và chọn Đúng hoặc Sai cho từng ý a, b, c, d:</div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm sm:text-base font-normal italic text-slate-700 dark:text-slate-200 leading-relaxed">
+            ${q.passage}
+          </div>
+        `;
+        renderTFOptions(idx, q, optionsArea, feedbackEl);
+      }
+
+      // Navigation button states
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      prevBtn.disabled = idx === 0;
+
+      if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+        const done = !!state.completedUntilCorrect[idx];
+        nextBtn.disabled = !done || idx === state.activeQuestions.length - 1;
+        if (idx === state.activeQuestions.length - 1 && done) {
+          nextBtn.innerHTML = `<span>Hoàn thành</span>`;
+          nextBtn.disabled = false;
+          nextBtn.onclick = finishUntilCorrectMode;
+        } else {
+          nextBtn.innerHTML = `<span>Câu tiếp theo</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>`;
+          nextBtn.onclick = nextQuestion;
+        }
+      } else {
+        nextBtn.innerHTML = `<span>Câu tiếp theo</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>`;
+        nextBtn.onclick = nextQuestion;
+        nextBtn.disabled = idx === state.activeQuestions.length - 1;
+      }
+    }
+
+    function renderMCQOptions(idx, q, container, feedbackEl) {
+      const userChoice = state.userAnswers[idx];
+      const wrongSet = state.wrongAttempts[idx] || new Set();
+      const isDone = !!state.completedUntilCorrect[idx];
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = `mcq-opt-${optIdx}`;
+
+        let baseClass = "w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 group ";
+        let badgeClass = "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 transition ";
+
+        if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+          if (isDone && optIdx === q.answer) {
+            baseClass += "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100";
+            badgeClass += "bg-emerald-600 text-white";
+          } else if (wrongSet.has(optIdx)) {
+            baseClass += "border-rose-500 bg-rose-50/80 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 opacity-75 cursor-not-allowed";
+            badgeClass += "bg-rose-600 text-white";
+          } else if (isDone) {
+            baseClass += "border-slate-200 dark:border-slate-800 opacity-50 cursor-default";
+            badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-500";
+          } else {
+            baseClass += "border-slate-200 dark:border-slate-800 hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30";
+            badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-indigo-600 group-hover:text-white";
+          }
+        } else if (!state.isSubmitted) {
+          // Exam mode before submit
+          if (userChoice === optIdx) {
+            baseClass += "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-100 shadow-sm";
+            badgeClass += "bg-indigo-600 text-white";
+          } else {
+            baseClass += "border-slate-200 dark:border-slate-800 hover:border-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/60";
+            badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+          }
+        } else {
+          // Submitted Review Mode
+          if (optIdx === q.answer) {
+            baseClass += "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-100";
+            badgeClass += "bg-emerald-600 text-white";
+          } else if (userChoice === optIdx && userChoice !== q.answer) {
+            baseClass += "border-rose-500 bg-rose-50/90 dark:bg-rose-950/60 text-rose-950 dark:text-rose-100";
+            badgeClass += "bg-rose-600 text-white";
+          } else {
+            baseClass += "border-slate-200 dark:border-slate-800 opacity-60";
+            badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-500";
+          }
+        }
+
+        btn.className = baseClass;
+        btn.innerHTML = `
+          <span class="${badgeClass}">${LETTERS[optIdx]}</span>
+          <span class="text-sm sm:text-base leading-relaxed pt-1 flex-1">${optText}</span>
+        `;
+
+        btn.onclick = () => handleMCQSelect(idx, optIdx);
+        container.appendChild(btn);
+      });
+
+      // Show feedback message if applicable
+      if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+        if (isDone) {
+          feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800";
+          feedbackEl.innerHTML = `Chính xác! Đáp án đúng là <strong>${LETTERS[q.answer]}</strong>. Bạn có thể chuyển sang câu tiếp theo.`;
+          feedbackEl.classList.remove("hidden");
+        } else if (wrongSet.size > 0) {
+          feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800";
+          feedbackEl.innerHTML = `Chưa chính xác! Hãy chọn lại phương án khác cho đến khi tìm ra đáp án đúng.`;
+          feedbackEl.classList.remove("hidden");
+        }
+      } else if (state.isSubmitted) {
+        const correct = userChoice === q.answer;
+        if (correct) {
+          feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800";
+          feedbackEl.innerHTML = `Bạn đã trả lời đúng (Đáp án: <strong>${LETTERS[q.answer]}</strong>).`;
+        } else {
+          const pickedText = typeof userChoice === "number" ? `Bạn chọn <strong>${LETTERS[userChoice]}</strong>` : "Bạn chưa chọn đáp án";
+          feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800";
+          feedbackEl.innerHTML = `${pickedText} — Đáp án đúng là <strong>${LETTERS[q.answer]}</strong>.`;
+        }
+        feedbackEl.classList.remove("hidden");
+      }
+    }
+
+    function renderTFOptions(idx, q, container, feedbackEl) {
+      if (!Array.isArray(state.userAnswers[idx])) {
+        state.userAnswers[idx] = [null, null, null, null];
+      }
+      const userArr = state.userAnswers[idx];
+
+      q.statements.forEach((stmt, sIdx) => {
+        const currentVal = userArr[sIdx];
+        const row = document.createElement("div");
+        row.id = `tf-row-${sIdx}`;
+
+        let rowClass = "p-4 rounded-xl border-2 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ";
+        if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+          if (currentVal === stmt.answer) {
+            rowClass += "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40";
+          } else if (currentVal !== null && currentVal !== stmt.answer) {
+            rowClass += "border-rose-500 bg-rose-50/70 dark:bg-rose-950/40";
+          } else {
+            rowClass += "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900";
+          }
+        } else if (state.isSubmitted) {
+          if (currentVal === stmt.answer) {
+            rowClass += "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40";
+          } else {
+            rowClass += "border-rose-500 bg-rose-50/70 dark:bg-rose-950/40";
+          }
+        } else {
+          rowClass += currentVal !== null
+            ? "border-indigo-300 dark:border-indigo-800 bg-indigo-50/30 dark:bg-indigo-950/20"
+            : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900";
+        }
+
+        row.className = rowClass;
+
+        const trueBtnClass = getTFButtonClass(currentVal, true, stmt.answer);
+        const falseBtnClass = getTFButtonClass(currentVal, false, stmt.answer);
+
+        row.innerHTML = `
+          <div class="flex items-start gap-2.5 flex-1">
+            <span class="font-extrabold text-indigo-600 dark:text-indigo-400 uppercase text-sm sm:text-base">${stmt.label})</span>
+            <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">${stmt.text}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+            <button type="button" onclick="handleTFSelect(${idx}, ${sIdx}, true)" class="${trueBtnClass}">Đúng</button>
+            <button type="button" onclick="handleTFSelect(${idx}, ${sIdx}, false)" class="${falseBtnClass}">Sai</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+        const allCorrect = q.statements.every((s, i) => userArr[i] === s.answer);
+        const hasWrong = q.statements.some((s, i) => userArr[i] !== null && userArr[i] !== s.answer);
+        if (allCorrect) {
+          feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800";
+          feedbackEl.innerHTML = "Xuất sắc! Bạn đã chọn đúng cả 4 ý a, b, c, d. Mời chuyển sang câu tiếp theo.";
+          feedbackEl.classList.remove("hidden");
+        } else if (hasWrong) {
+          feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800";
+          feedbackEl.innerHTML = "Có ý chưa đúng (đang tô đỏ). Hãy đổi lựa chọn cho đúng cả 4 ý để đi tiếp nhé!";
+          feedbackEl.classList.remove("hidden");
+        }
+      } else if (state.isSubmitted) {
+        const ansSummary = q.statements.map(s => `${s.label}) ${s.answer ? "Đúng" : "Sai"}`).join(" • ");
+        feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700";
+        feedbackEl.innerHTML = `Đáp án chuẩn: <strong>${ansSummary}</strong>`;
+        feedbackEl.classList.remove("hidden");
+      }
+    }
+
+    function getTFButtonClass(currentVal, btnVal, correctVal) {
+      const base = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition cursor-pointer ";
+      if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+        if (currentVal === btnVal) {
+          return btnVal === correctVal
+            ? base + "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+            : base + "bg-rose-600 text-white border-rose-600 shadow-sm";
+        }
+        return base + "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-indigo-500";
+      } else if (!state.isSubmitted) {
+        if (currentVal === btnVal) {
+          return base + "bg-indigo-600 text-white border-indigo-600 shadow-sm";
+        }
+        return base + "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-indigo-500";
+      } else {
+        // Submitted review
+        if (btnVal === correctVal) {
+          return base + "bg-emerald-600 text-white border-emerald-600";
+        }
+        if (currentVal === btnVal && btnVal !== correctVal) {
+          return base + "bg-rose-600 text-white border-rose-600";
+        }
+        return base + "bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 opacity-60";
+      }
+    }
+
+    // =========================================================================
+    // ANSWER INTERACTION HANDLERS
+    // =========================================================================
+    function handleMCQSelect(qIdx, optIdx) {
+      if (state.isSubmitted) return;
+      const q = state.activeQuestions[qIdx];
+
+      if (state.selectedMode === "until_correct") {
+        if (state.completedUntilCorrect[qIdx]) return;
+        if (!state.wrongAttempts[qIdx]) state.wrongAttempts[qIdx] = new Set();
+        if (state.wrongAttempts[qIdx].has(optIdx)) return;
+
+        if (optIdx === q.answer) {
+          state.userAnswers[qIdx] = optIdx;
+          state.completedUntilCorrect[qIdx] = true;
+          showToast("Chính xác!", "success");
+          renderCurrentQuestion();
+          renderPalette();
+          updateProgress();
+        } else {
+          state.wrongAttempts[qIdx].add(optIdx);
+          renderCurrentQuestion();
+          const wrongBtn = document.getElementById(`mcq-opt-${optIdx}`);
+          if (wrongBtn) wrongBtn.classList.add("animate-shake");
+          showToast("Sai rồi, chọn lại nhé!", "error");
+        }
+      } else {
+        // Exam mode
+        state.userAnswers[qIdx] = optIdx;
+        renderCurrentQuestion();
+        renderPalette();
+        updateProgress();
+      }
+    }
+
+    function handleTFSelect(qIdx, stmtIdx, val) {
+      if (state.isSubmitted) return;
+      const q = state.activeQuestions[qIdx];
+      if (!Array.isArray(state.userAnswers[qIdx])) {
+        state.userAnswers[qIdx] = [null, null, null, null];
+      }
+
+      if (state.selectedMode === "until_correct") {
+        // Lock already-correct items in until_correct mode
+        if (state.userAnswers[qIdx][stmtIdx] === q.statements[stmtIdx].answer) return;
+
+        state.userAnswers[qIdx][stmtIdx] = val;
+        const isCorrectItem = val === q.statements[stmtIdx].answer;
+
+        const allDone = q.statements.every((s, i) => state.userAnswers[qIdx][i] === s.answer);
+        if (allDone) {
+          state.completedUntilCorrect[qIdx] = true;
+          showToast("Hoàn thành chính xác cả 4 ý!", "success");
+        } else if (!isCorrectItem) {
+          showToast(`Ý ${q.statements[stmtIdx].label}) chưa đúng, chọn lại nhé!`, "error");
+        }
+
+        renderCurrentQuestion();
+        if (!isCorrectItem) {
+          const row = document.getElementById(`tf-row-${stmtIdx}`);
+          if (row) row.classList.add("animate-shake");
+        }
+        renderPalette();
+        updateProgress();
+      } else {
+        state.userAnswers[qIdx][stmtIdx] = val;
+        renderCurrentQuestion();
+        renderPalette();
+        updateProgress();
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & PALETTE
+    // =========================================================================
+    function jumpToQuestion(idx) {
+      if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+        // Allow jumping to completed questions or the first uncompleted question
+        const firstIncomplete = state.activeQuestions.findIndex((_, i) => !state.completedUntilCorrect[i]);
+        const maxAllowed = firstIncomplete === -1 ? state.activeQuestions.length - 1 : firstIncomplete;
+        if (idx > maxAllowed) {
+          showToast(`Hãy hoàn thành đúng Câu ${maxAllowed + 1} trước khi sang câu sau!`, "error");
+          return;
+        }
+      }
+      state.currentIndex = idx;
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+        renderPalette();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+        if (!state.completedUntilCorrect[state.currentIndex]) {
+          showToast("Bạn phải chọn đúng câu này trước khi qua câu tiếp!", "error");
+          return;
+        }
+      }
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+        renderPalette();
+      }
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById("question-palette");
+      palette.innerHTML = "";
+
+      let doneCount = 0;
+      state.activeQuestions.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        let status = "unanswered";
+
+        if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+          if (state.completedUntilCorrect[idx]) {
+            status = "correct";
+            doneCount++;
+          } else if (state.wrongAttempts[idx]?.size > 0 || (Array.isArray(state.userAnswers[idx]) && state.userAnswers[idx].some(v => v !== null))) {
+            status = "wrong";
+          }
+        } else if (!state.isSubmitted) {
+          if (isQuestionAnswered(idx)) {
+            status = "answered";
+            doneCount++;
+          }
+        } else {
+          if (isQuestionCorrect(idx)) {
+            status = "correct";
+            doneCount++;
+          } else {
+            status = "wrong";
+          }
+        }
+
+        // Apply review filter visibility if submitted
+        if (state.isSubmitted) {
+          if (state.reviewFilter === "wrong" && status === "correct") return;
+          if (state.reviewFilter === "correct" && status !== "correct") return;
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+
+        let cls = "h-9 rounded-lg text-xs font-bold transition flex items-center justify-center ";
+        if (isCurrent) {
+          cls += "bg-indigo-600 text-white ring-2 ring-indigo-400 shadow-sm";
+        } else if (status === "correct" || status === "answered") {
+          cls += "bg-emerald-500/90 text-white hover:bg-emerald-600";
+        } else if (status === "wrong") {
+          cls += "bg-rose-500/90 text-white hover:bg-rose-600";
+        } else {
+          cls += "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+        }
+
+        btn.className = cls;
+        btn.onclick = () => jumpToQuestion(idx);
+        palette.appendChild(btn);
+      });
+
+      document.getElementById("palette-count").textContent = `${doneCount}/${state.activeQuestions.length}`;
+    }
+
+    function updateProgress() {
+      const total = state.activeQuestions.length;
+      let completed = 0;
+
+      if (state.selectedMode === "until_correct" && !state.isSubmitted) {
+        completed = Object.keys(state.completedUntilCorrect).length;
+      } else {
+        for (let i = 0; i < total; i++) {
+          if (isQuestionAnswered(i)) completed++;
+        }
+      }
+
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+      document.getElementById("progress-text").textContent = `${completed} / ${total} câu (${pct}%)`;
+    }
+
+    // =========================================================================
+    // SUBMIT & SCORING
+    // =========================================================================
+    function finishUntilCorrectMode() {
+      stopTimer();
+      const mins = Math.floor(state.timerSeconds / 60);
+      const secs = state.timerSeconds % 60;
+      openModal({
+        title: "Chúc mừng bạn đã hoàn thành!",
+        message: `Bạn đã chinh phục đúng toàn bộ ${state.activeQuestions.length} câu hỏi trong thời gian ${mins} phút ${secs} giây.`,
+        confirmText: "Về trang chọn bài",
+        showCancel: true,
+        onConfirm: goHome
+      });
+    }
+
+    function confirmSubmitExam() {
+      const total = state.activeQuestions.length;
+      let answered = 0;
+      for (let i = 0; i < total; i++) {
+        if (isQuestionAnswered(i)) answered++;
+      }
+
+      const unanswered = total - answered;
+      const msg = unanswered > 0
+        ? `Bạn mới hoàn thành ${answered}/${total} câu (còn ${unanswered} câu chưa làm đủ). Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+        : `Bạn đã hoàn thành tất cả ${total}/${total} câu. Xác nhận nộp bài để xem điểm và đáp án chi tiết?`;
+
+      openModal({
+        title: "Xác nhận nộp bài",
+        message: msg,
+        confirmText: "Nộp bài ngay",
+        onConfirm: submitExam
+      });
+    }
+
+    function submitExam() {
+      stopTimer();
+      state.isSubmitted = true;
+
+      let totalPoints = 0;
+      let maxPoints = 0;
+      let correctCount = 0;
+
+      state.activeQuestions.forEach((q, idx) => {
+        if (q.type === "mcq") {
+          maxPoints += 1;
+          if (state.userAnswers[idx] === q.answer) {
+            totalPoints += 1;
+            correctCount++;
+          }
+        } else {
+          // Standard Vietnamese 2025+ True/False scoring weight (1.0 pt max per 4-item question: 1->0.1, 2->0.25, 3->0.5, 4->1.0)
+          maxPoints += 1;
+          const ans = Array.isArray(state.userAnswers[idx]) ? state.userAnswers[idx] : [];
+          let rightItems = 0;
+          q.statements.forEach((s, i) => {
+            if (ans[i] === s.answer) rightItems++;
+          });
+          if (rightItems === 4) {
+            totalPoints += 1.0;
+            correctCount++;
+          } else if (rightItems === 3) {
+            totalPoints += 0.5;
+          } else if (rightItems === 2) {
+            totalPoints += 0.25;
+          } else if (rightItems === 1) {
+            totalPoints += 0.1;
+          }
+        }
+      });
+
+      const score10 = maxPoints > 0 ? ((totalPoints / maxPoints) * 10).toFixed(2) : "0.00";
+      const wrongCount = state.activeQuestions.length - correctCount;
+
+      document.getElementById("score-value").textContent = score10;
+      document.getElementById("score-detail").textContent =
+        `Đúng trọn vẹn ${correctCount}/${state.activeQuestions.length} câu • Sai/thiếu ${wrongCount} câu • Thời gian: ${document.getElementById("timer-display").textContent}`;
+
+      const retryBtn = document.getElementById("retry-wrong-btn");
+      if (wrongCount === 0) {
+        retryBtn.classList.add("hidden");
+      } else {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `Làm lại ${wrongCount} câu sai`;
+      }
+
+      document.getElementById("submit-top-btn").classList.add("hidden");
+      document.getElementById("submit-side-btn").classList.add("hidden");
+      document.getElementById("result-banner").classList.remove("hidden");
+
+      state.currentIndex = 0;
+      renderCurrentQuestion();
+      renderPalette();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setReviewFilter(filter) {
+      state.reviewFilter = filter;
+      document.querySelectorAll(".rfilter-btn").forEach(btn => {
+        if (btn.dataset.rfilter === filter) {
+          btn.className = "rfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white";
+        } else {
+          btn.className = "rfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+        }
+      });
+
+      // Jump to first question matching filter
+      const firstMatch = state.activeQuestions.findIndex((_, idx) => {
+        if (filter === "all") return true;
+        const ok = isQuestionCorrect(idx);
+        return filter === "correct" ? ok : !ok;
+      });
+      if (firstMatch !== -1) {
+        state.currentIndex = firstMatch;
+        renderCurrentQuestion();
+      }
+      renderPalette();
+    }
+
+    function retryWrongQuestions() {
+      const wrongQuestions = state.activeQuestions.filter((_, idx) => !isQuestionCorrect(idx));
+      if (wrongQuestions.length === 0) return;
+      startQuiz(wrongQuestions);
+    }
+
+    // =========================================================================
+    // KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("quiz-view").classList.contains("hidden")) return;
+      if (!document.getElementById("custom-modal").classList.contains("hidden")) return;
+
+      const key = e.key.toUpperCase();
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      if (q.type === "mcq" && ["A", "B", "C", "D", "1", "2", "3", "4"].includes(key)) {
+        const map = { A: 0, "1": 0, B: 1, "2": 1, C: 2, "3": 2, D: 3, "4": 3 };
+        handleMCQSelect(state.currentIndex, map[key]);
+      } else if (e.key === "ArrowLeft") {
+        prevQuestion();
+      } else if (e.key === "ArrowRight") {
+        nextQuestion();
+      }
+    });
+
+    // Boot
+    initTheme();
+    updateSummaryText();
+  </script>
+</body>
+</html>
