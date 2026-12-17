@@ -76,7 +76,7 @@
         </div>
         <div>
           <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Lịch Sử 12 Master</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Ngân hàng 128 câu hỏi Bài 7, 8, 9</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Ngân hàng 132 câu hỏi Bài 7, 8, 9</p>
         </div>
       </div>
 
@@ -104,7 +104,7 @@
         Luyện Tập & Thi Thử Trắc Nghiệm
       </h2>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-        Toàn bộ 128 câu hỏi chuẩn từ dữ liệu Bài 7, Bài 8, Bài 9 (bao gồm Trắc nghiệm 4 lựa chọn và Đúng/Sai theo cấu trúc mới).
+        Toàn bộ 132 câu hỏi chuẩn từ dữ liệu Bài 7, Bài 8, Bài 9 (bao gồm Trắc nghiệm 4 lựa chọn và Đúng/Sai theo cấu trúc mới).
       </p>
     </div>
 
@@ -130,10 +130,10 @@
         <div onclick="selectLesson('8')" data-lesson="8" class="lesson-card cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition relative">
           <div class="flex items-center justify-between mb-3">
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Bài 8</span>
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">31 câu</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">35 câu</span>
           </div>
           <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Kháng chiến chống Mỹ (1954 - 1975)</h4>
-          <p class="text-xs text-slate-500 dark:text-slate-400">31 câu 1 đáp án • 0 câu Đúng/Sai</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">31 câu 1 đáp án • 4 câu Đúng/Sai</p>
         </div>
 
         <!-- Bài 9 -->
@@ -150,10 +150,10 @@
         <div onclick="selectLesson('all')" data-lesson="all" class="lesson-card cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition relative">
           <div class="flex items-center justify-between mb-3">
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">Tổng hợp</span>
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">128 câu</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">132 câu</span>
           </div>
           <h4 class="font-bold text-slate-900 dark:text-white text-base mb-1">Cả 3 Bài (Bài 7 + 8 + 9)</h4>
-          <p class="text-xs text-slate-500 dark:text-slate-400">121 câu 1 đáp án • 7 câu Đúng/Sai</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">121 câu 1 đáp án • 11 câu Đúng/Sai</p>
         </div>
       </div>
     </div>
@@ -377,7 +377,7 @@
 
   <script>
     // =========================================================================
-    // FULL QUESTION BANK: 128 QUESTIONS (BÀI 7: 64, BÀI 8: 31, BÀI 9: 33)
+    // FULL QUESTION BANK: 132 QUESTIONS (BÀI 7: 64, BÀI 8: 35, BÀI 9: 33)
     // =========================================================================
     const QUESTION_BANK = [
       // ==================== BÀI 7: 60 MCQ + 4 TRUE/FALSE ====================
@@ -1426,6 +1426,49 @@
         answer: 3
       },
 
+
+      // Bài 8 - Đúng / Sai (4 câu - Bổ sung từ PDF)
+      {
+        id: "630615201", lesson: "8", type: "tf",
+        passage: "“Hội nghị Trung ương Đảng lần thứ 15 khoá II (tháng 1-1959) đã xác định: Cách mạng Việt Nam có hai nhiệm vụ chiến lược song song: tiến hành cách mạng xã hội chủ nghĩa ở miền Bắc và cách mạng dân tộc, dân chủ ở miền Nam. Hai cuộc cách mạng có quan hệ chặt chẽ với nhau”. (Vũ Dương Ninh, Lịch sử quan hệ đối ngoại Việt Nam 1940-2010, NXB Chính Trị Quốc Gia - Sự Thật, 2015, tr.160)",
+        statements: [
+          { label: "a", text: "Đánh đổ Mỹ - Diệm, giải phóng miền Nam, thống nhất đất nước là nhiệm vụ chung của cả nước.", answer: true },
+          { label: "b", text: "Cách mạng xã hội chủ nghĩa ở miền Bắc sẽ là hậu phương vững chắc cho tiền tuyến miền Nam kháng chiến chống Mỹ thắng lợi.", answer: true },
+          { label: "c", text: "Cuộc cách mạng dân tộc dân chủ nhân dân ở miền Nam chỉ có vai trò thứ yếu đối với cách mạng cả nước.", answer: false },
+          { label: "d", text: "Cuộc cách mạng ở miền Nam có vai trò quyết định trực tiếp đối với thắng lợi của cách mạng cả nước.", answer: true }
+        ]
+      },
+      {
+        id: "630615202", lesson: "8", type: "tf",
+        passage: "“Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp kháng chiến chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc ta như một trong những trang chói lọi nhất, một biểu tượng sáng ngời về sự toàn thắng của chủ nghĩa anh hùng cách mạng và trí tuệ con người, và đi vào lịch sử thế giới như một chiến công vĩ đại của thế kỷ XX, một sự kiện có tầm quan trọng quốc tế to lớn và có tính thời đại sâu sắc”. (Đảng Cộng sản Việt Nam, Báo cáo chính trị của Ban Chấp hành Trung ương tại Đại hội đại biểu toàn quốc lần thứ IV (1976), Văn kiện Đảng, Toàn tập, Tập 37, NXB Chính trị quốc gia, Hà Nội, 2004, tr.457)",
+        statements: [
+          { label: "a", text: "Tư liệu trên nói về ý nghĩa cuộc kháng chiến chống Mỹ của nhân dân Việt Nam.", answer: true },
+          { label: "b", text: "Cuộc kháng chiến này đã chấm dứt hoàn toàn chủ nghĩa thực dân mới trên thế giới.", answer: false },
+          { label: "c", text: "Đó là một chiến công vĩ đại, có tầm quan trọng quốc tế to lớn và tính thời đại sâu sắc.", answer: true },
+          { label: "d", text: "Cuộc kháng chiến chống Mỹ thắng lợi đã chấm dứt mọi cuộc chiến tranh ở Việt Nam.", answer: false }
+        ]
+      },
+      {
+        id: "630615203", lesson: "8", type: "tf",
+        passage: "“Hội nghị Trung ương lần thứ 15 đề ra nhiệm vụ cách mạng Việt Nam ở miền Nam [...] là giải phóng miền Nam khỏi ách thống trị của đế quốc và phong kiến, thực hiện độc lập dân tộc và người cày có ruộng, hoàn thành cách mạng dân tộc dân chủ nhân dân ở miền Nam, xây dựng một nước Việt Nam hoà bình, thống nhất, độc lập, dân chủ và giàu mạnh,...”. (Đảng Cộng sản Việt Nam, Văn kiện Đảng, Toàn tập, Tập 20 (1959), NXB Chính trị Quốc gia, Hà Nội, 2002, tr.81)",
+        statements: [
+          { label: "a", text: "Đoạn tư liệu trên đề cập đến nhiệm vụ cơ bản của cách mạng miền Nam Việt Nam trong cuộc kháng chiến chống Mỹ, cứu nước.", answer: true },
+          { label: "b", text: "Nghị quyết 15 (1959) do Đảng Cộng sản Đông Dương đề ra, xác định nhiệm vụ cơ bản là tiếp tục cuộc cách mạng dân tộc dân chủ nhân dân ở miền Nam.", answer: false },
+          { label: "c", text: "Trong cuộc kháng chiến chống Mỹ, cứu nước, cách mạng miền Nam Việt Nam góp phần thực hiện thắng lợi các nhiệm vụ chiến lược của cách mạng hai miền Nam – Bắc.", answer: true },
+          { label: "d", text: "Nghị quyết 15 (1959) đã kế thừa quan điểm của Đảng Lao động Việt Nam về sử dụng bạo lực cách mạng sau khi Hiệp định Giơnevơ 1954 về Đông Dương được kí kết.", answer: false }
+        ]
+      },
+      {
+        id: "630615204", lesson: "8", type: "tf",
+        passage: "“Với sự chủ động chuẩn bị về xây dựng lực lượng, thế trận, phương án chiến đấu, nghiên cứu cách đánh B.52, dự kiến chính xác về thời gian, khu vực, mục tiêu đánh phá của địch nên ta đã giành thế chủ động, kịp thời đưa toàn bộ lực lượng phòng không, không quân vào trạng thái sẵn sàng chiến đấu cao nhất, đánh bại cuộc tập kích chiến lược bằng không quân lớn nhất của đế quốc Mỹ, lập nên kỳ tích chiến thắng “Hà Nội - Điện Biên Phủ trên không”. Đây là kết quả rực rỡ của tư duy bảo vệ bầu trời Hà Nội từ sớm và góp một phần không nhỏ vào chiến thắng chung ấy là lực lượng trinh sát kỹ thuật thuộc Tình báo Quốc phòng”. (Thu Hòa, Hà Nội 12 ngày đêm năm 1972: Trinh sát kĩ thuật đấu với “pháo đài bay”, Báo điện tử VOV, ngày 14/12/2024)",
+        statements: [
+          { label: "a", text: "Tư liệu phản ánh cuộc đối đầu quyết liệt giữa Việt Nam và Hoa Kì trên bàn đàm phán ngoại giao.", answer: false },
+          { label: "b", text: "Chiến thắng “Điện Biên Phủ trên không” diễn ra trên địa bàn miền Bắc Việt Nam.", answer: true },
+          { label: "c", text: "Chiến thắng “Điện Biên Phủ trên không” phản ánh tinh thần chủ động, mưu trí, sáng tạo của nghệ thuật vừa đánh vừa đàm của Việt Nam.", answer: false },
+          { label: "d", text: "Để giành được thắng lợi trong trận “Điện Biên Phủ trên không”, Việt Nam đã huy động lực lượng ở khắp mọi miền Tổ quốc.", answer: false }
+        ]
+      },
+
       // ==================== BÀI 9: 30 MCQ + 3 TRUE/FALSE ====================
       {
         id: "632936633", lesson: "9", type: "mcq",
@@ -1951,7 +1994,7 @@
       if (raw.length === 0) {
         openModal({
           title: "Không có câu hỏi phù hợp",
-          message: "Bài 8 không có câu hỏi Đúng / Sai. Vui lòng chọn 'Tất cả' hoặc 'Chỉ Trắc nghiệm 1 đáp án'.",
+          message: "Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại.",
           confirmText: "Đã hiểu",
           showCancel: false
         });
